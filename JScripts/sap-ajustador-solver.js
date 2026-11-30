@@ -54,16 +54,29 @@ function assignPct(rows,amounts,targetNet,changedIndices){
  if(units.some((u,i)=>fromPct(targetNet,u)!==amounts[i]))return null;
  return units;
 }
-// Cria duas parcelas perto de 50% sem perder cêntimos ou precisão no SAP.
-function splitOne(row,targetNet){
- if(!row||row.net<2||!Number.isInteger(targetNet)||targetNet<=0)return null;
- const a=Math.floor(row.net/2),b=row.net-a;
- const halves=[
-  {...row,sourceRow:row.sourceRow,splitPart:'A',label:row.label+' · Parcela A',units:500000,net:a},
-  {...row,sourceRow:row.sourceRow,splitPart:'B',label:row.label+' · Parcela B',units:500000,net:b}
- ];
- const assigned=assignPct(halves,[a,b],targetNet,[0,1]);
- return assigned?halves.map((r,i)=>({...r,units:assigned[i]})):null;
+// Duas parcelas da base pretendida (não da linha original). O IVA de cada parcela
+// arredonda sozinho, por isso o total com IVA só cai num intervalo pequeno.
+function splitOne(row,targetNet,targetGross){
+ if(!row||!Number.isInteger(row.net)||!Number.isInteger(targetNet)||targetNet<2||!Number.isFinite(row.rate))return {rows:null,minGross:null,maxGross:null};
+ const want=Number.isInteger(targetGross)?targetGross:null;
+ const mid=Math.floor(targetNet/2);
+ let minG=Infinity,maxG=-Infinity,best=null;
+ for(let d=0;d<mid;d++){
+  const a=mid-d,b=targetNet-a;
+  if(a<1)continue;
+  const g=gross(a,row.rate)+gross(b,row.rate);
+  if(g<minG)minG=g;
+  if(g>maxG)maxG=g;
+  if(want===null||g!==want||best)continue;
+  const halves=[
+   {...row,sourceRow:row.sourceRow,splitPart:'A',label:row.label+' · Parcela A',units:500000,net:a},
+   {...row,sourceRow:row.sourceRow,splitPart:'B',label:row.label+' · Parcela B',units:500000,net:b}
+  ];
+  const assigned=assignPct(halves,[a,b],targetNet,[0,1]);
+  if(assigned){best=halves.map((r,i)=>({...r,units:assigned[i]}));break}
+ }
+ if(!Number.isFinite(minG))return {rows:null,minGross:null,maxGross:null};
+ return {rows:best,minGross:minG,maxGross:maxG};
 }
 function solve(input){
  const {rows,targetNet,targetGross,groupTargets=null,lockGroups=true,maxStep=35}=input;

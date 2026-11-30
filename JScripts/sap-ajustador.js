@@ -65,17 +65,28 @@ function recalc(){
  let result=SS.solve(opts);
  const mode=$('singleLineMode').value;
  if(rows.length===1 && mode!=='off' && (mode==='always'||result.error)){
-  const halves=SS.splitOne(rows[0],opts.targetNet);
+  const split=SS.splitOne(rows[0],opts.targetNet,opts.targetGross);
+  const halves=split&&split.rows;
   if(halves){
-   const trial=SS.solve({...opts,rows:halves});
+   const rateKey=rows[0].rate.toFixed(2);
+   const trial=SS.solve({...opts,rows:halves,groupTargets:{...opts.groupTargets,[rateKey]:opts.targetNet}});
    if(!trial.error){
     const original=rows[0];
-    result={...trial,splitInfo:{source:{...original},initialGross:halves.reduce((v,r)=>v+SS.gross(r.net,r.rate),0)},changes:trial.rows,totalChanges:2,currentNet:original.net,currentGross:SS.gross(original.net,original.rate),percentTotal:original.units,sourceMatchesBase:SS.fromPct(opts.targetNet,original.units)===original.net};
+    result={...trial,splitInfo:{source:{...original},initialGross:halves.reduce((v,r)=>v+SS.gross(r.net,r.rate),0)},changes:trial.rows,totalChanges:2,currentNet:original.net,currentGross:SS.gross(original.net,original.rate),percentTotal:original.units,sourceMatchesBase:SS.fromPct(original.net,original.units)===original.net};
    }else if(mode==='always'||result.error){
     result={...trial,error:'Não foi possível atingir esse total dividindo esta linha em apenas duas parcelas com o mesmo IVA e total sem IVA. '+trial.error};
    }
   }else if(mode==='always'||result.error){
-   result={error:'Não é possível dividir esta linha mantendo percentagens válidas. Verifica o total sem IVA ou se o valor é de pelo menos 0,02 €.',currentNet:rows[0].net,currentGross:SS.gross(rows[0].net,rows[0].rate)};
+   const minG=split&&split.minGross,maxG=split&&split.maxGross;
+   let msg='Não é possível dividir esta linha em duas parcelas com a mesma taxa de IVA e obter esses totais.';
+   if(Number.isInteger(minG)&&Number.isInteger(maxG)){
+    const span=minG===maxG?fmt(minG)+' €':fmt(minG)+' € e '+fmt(maxG)+' €';
+    msg+=' Duas linhas que somam '+fmt(opts.targetNet)+' € sem IVA, a '+rateFmt(rows[0].rate)+'%, ficam com IVA entre '+span+'.';
+    if(Number.isInteger(opts.targetGross)&&opts.targetGross<minG)msg+=' '+fmt(opts.targetGross)+' € fica '+fmt(minG-opts.targetGross)+' € abaixo do mínimo que o arredondamento linha a linha permite.';
+    else if(Number.isInteger(opts.targetGross)&&opts.targetGross>maxG)msg+=' '+fmt(opts.targetGross)+' € fica '+fmt(opts.targetGross-maxG)+' € acima do máximo.';
+    else msg+=' Nenhuma percentagem de 4 casas reproduz uma combinação dentro desse total.';
+   }else msg+=' Verifica o total sem IVA ou se o valor é de pelo menos 0,02 €.';
+   result={error:msg,currentNet:rows[0].net,currentGross:SS.gross(rows[0].net,rows[0].rate)};
   }
  }
  state.results=result;$('resultPanel').hidden=false;
