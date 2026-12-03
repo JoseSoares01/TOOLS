@@ -188,6 +188,41 @@ function solve(input){
    const byDelta={};for(const p of first)(byDelta[p.delta]??=[]).push(p);
    for(const p of first){const matching=byDelta[requiredGross-p.delta]||[];for(const q of matching){if(p.i===q.i||p.i===q.j||p.j===q.i||p.j===q.j)continue;consider({[p.i]:p.d,[p.j]:-p.d,[q.i]:q.d,[q.j]:-q.d});break}}
  }
+ // Várias transferências entre pares de linhas: cada par só corrige ±1 cêntimo de IVA,
+ // por isso uma diferença de N cêntimos precisa de N pares (2N linhas).
+ if(!best&&n<=400){
+   const bases=[];
+   if(requiredNet===0){if(!lockGroups||groups.every(g=>groupDelta[g]===0))bases.push({})}
+   else for(let i=0;i<n;i++){
+     if(lockGroups&&groups.some(k=>groupDelta[k]!==0&&keys[i]!==k))continue;
+     if(amounts[i]+requiredNet>=0)bases.push({[i]:requiredNet});
+   }
+   const m=Math.min(limit,100);
+   for(const base of bases.slice(0,60)){
+     const after=amounts.slice();for(const k in base)after[k]+=base[k];
+     let need=targetGross-rows.reduce((s,r,i)=>s+gross(after[i],r.rate),0);
+     if(need===0||Math.abs(need)>Math.floor(n/2))continue;
+     const sign=Math.sign(need),used=new Set(Object.keys(base).map(Number));
+     const options=[];
+     for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+       if(i===j||used.has(i)||used.has(j)||(lockGroups&&keys[i]!==keys[j]))continue;
+       for(let d=1;d<=m;d++){
+         if(after[i]-d<0)break;
+         const delta=gross(after[i]-d,rows[i].rate)-gross(after[i],rows[i].rate)+gross(after[j]+d,rows[j].rate)-gross(after[j],rows[j].rate);
+         if(delta===sign){options.push({i,j,d});break}
+       }
+     }
+     options.sort((a,b)=>a.d-b.d||a.i-b.i||a.j-b.j);
+     const changes={...base};
+     for(const p of options){
+       if(need===0)break;
+       if(used.has(p.i)||used.has(p.j))continue;
+       used.add(p.i);used.add(p.j);changes[p.i]=(changes[p.i]||0)-p.d;changes[p.j]=(changes[p.j]||0)+p.d;need-=sign;
+     }
+     if(need===0)consider(changes);
+     if(best)break;
+   }
+ }
  if(!best){
    // Com subtotais bloqueados, +1 cêntimo de IVA exige muitas vezes mover valor entre taxas diferentes.
    if(lockGroups){
@@ -197,7 +232,7 @@ function solve(input){
      }
      return {error:'Não encontrei ajuste exato preservando os subtotais por IVA. Sem preservar subtotais também falhou: '+(unlocked.error||'sem solução')+'. Aumenta a pesquisa em cêntimos ou revê os totais.',currentNet,currentGross,percentTotal:rows.reduce((s,r)=>s+r.units,0)};
    }
-   return {error:'Não encontrei uma combinação exata com até 4 linhas e o limite de variação definido. Aumenta a pesquisa em cêntimos, revê os subtotais por IVA ou confirma que o SAP arredonda por linha.',currentNet,currentGross,percentTotal:rows.reduce((s,r)=>s+r.units,0)};
+   return {error:'Não encontrei uma combinação exata com o limite de variação definido. Aumenta a pesquisa em cêntimos, revê os subtotais por IVA ou confirma que o SAP arredonda por linha.',currentNet,currentGross,percentTotal:rows.reduce((s,r)=>s+r.units,0)};
  }
  return output();
  function output(){
