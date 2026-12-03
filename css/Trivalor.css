@@ -1100,6 +1100,7 @@ select.espaco-fiscal-select:focus,
 .qr-summary-alert {
     padding: 10px 12px;
     border-radius: var(--g-radius-sm);
+    font-weight: 600;
     font-size: 13px;
     line-height: 1.4;
     color: var(--tv-bad);
@@ -1131,31 +1132,59 @@ select.espaco-fiscal-select:focus,
     box-shadow: 0 0 0 4px rgba(var(--tv-bad-rgb), 0.14) !important;
 }
 
+/* Aviso de atenção: laranja por defeito, vermelho quando falta algo, verde quando está tudo certo */
 .qr-summary-footnote {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     padding: 12px 14px;
     border-radius: var(--g-radius-md);
-    background: var(--g-accent-soft);
+    background: rgba(255, 159, 10, 0.12);
+    border: 1px solid rgba(255, 159, 10, 0.35);
+    transition: background 0.3s, border-color 0.3s;
 }
 
 .qr-summary-footnote__icon {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    font-size: 12px;
-    font-weight: 700;
-    font-style: italic;
+    font-size: 0;
     color: #fff;
-    background: var(--g-accent);
+    background: #ff9f0a;
 }
 
-.qr-summary-footnote p { font-size: 12px; line-height: 1.45; color: var(--g-ink-2); }
+.qr-summary-footnote__icon::before { content: "!"; font-size: 13px; font-weight: 800; font-style: normal; }
+
+.qr-summary-footnote p { font-size: 13px; font-weight: 600; line-height: 1.45; color: #8a4b00; }
+
+/* Algo errado no QR: fica vermelho e pulsa para chamar a atenção */
+.qr-summary-card--incomplete .qr-summary-footnote {
+    background: rgba(var(--tv-bad-rgb), 0.1);
+    border-color: rgba(var(--tv-bad-rgb), 0.45);
+    animation: tvAlertPulse 1.6s ease-in-out 3;
+}
+
+.qr-summary-card--incomplete .qr-summary-footnote__icon { background: #ff3b30; }
+.qr-summary-card--incomplete .qr-summary-footnote p { color: #a4221d; }
+
+/* Tudo certo: verde calmo */
+.qr-summary-card--complete .qr-summary-footnote {
+    background: rgba(var(--tv-ok-rgb), 0.1);
+    border-color: rgba(var(--tv-ok-rgb), 0.35);
+}
+
+.qr-summary-card--complete .qr-summary-footnote__icon { background: #34c759; }
+.qr-summary-card--complete .qr-summary-footnote__icon::before { content: "✓"; font-size: 12px; }
+.qr-summary-card--complete .qr-summary-footnote p { color: var(--tv-ok); }
+
+@keyframes tvAlertPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(var(--tv-bad-rgb), 0); }
+    50% { box-shadow: 0 0 0 6px rgba(var(--tv-bad-rgb), 0.18); }
+}
 
 /* ---------- Fornecedores estrangeiros (XML) ---------- */
 .foreign-vendor-xml {
