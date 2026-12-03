@@ -506,8 +506,13 @@ select.espaco-fiscal-select {
     background: rgba(0, 0, 0, 0.03);
 }
 
+/* Texto escrito pelo utilizador em negrito; o exemplo (placeholder) fica normal */
+.trivalor-page input[type="text"],
+.trivalor-page input[type="number"],
+.select-pill-display__main { font-weight: 600; }
+
 .trivalor-page input::placeholder,
-.trivalor-page textarea::placeholder { color: var(--g-ink-4); }
+.trivalor-page textarea::placeholder { color: var(--g-ink-4); font-weight: 400; }
 
 .trivalor-page input:hover,
 select.espaco-fiscal-select:hover,
