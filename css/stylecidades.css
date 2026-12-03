@@ -153,23 +153,155 @@ body.cidades-page { font-size: 15px; line-height: 1.45; }
 
 .brand-block { display: flex; flex-direction: column; gap: 20px; }
 
-/* Globo numa "janela" de vidro */
-.globe-frame {
+/* Régua de latitude (substitui o globo): 42.2° em cima, 36.9° em baixo.
+   Posição vertical = (42.2 - latitude) / 5.3 da altura útil. */
+.lat-map {
+    --lat-top: 42.2;
+    --lat-span: 5.3;
+    --pad: 18px;
     position: relative;
+    height: 290px;
     overflow: hidden;
     border-radius: 22px;
-    aspect-ratio: 640 / 548;
-    background: #050b18;
-    box-shadow: 0 18px 40px rgba(10, 20, 50, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--g-hairline);
+    box-shadow: var(--g-inner-light);
 }
-.globe-img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
-.globe-glow {
+
+.lat-map__zone {
     position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(160deg, rgba(255, 255, 255, 0.22), transparent 38%),
-        linear-gradient(180deg, transparent 55%, rgba(5, 11, 24, 0.45));
-    pointer-events: none;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 16px;
+}
+.lat-map__zone span {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    opacity: 0.16;
+}
+.lat-map__zone--norte {
+    top: 0;
+    height: calc(var(--pad) + (42.2 - 40.2056) / 5.3 * (100% - 2 * var(--pad)));
+    background: linear-gradient(180deg, rgba(var(--norte-rgb), 0.16), rgba(var(--norte-rgb), 0.04));
+    color: var(--norte);
+}
+.lat-map__zone--sul {
+    bottom: 0;
+    top: calc(var(--pad) + (42.2 - 40.2056) / 5.3 * (100% - 2 * var(--pad)));
+    background: linear-gradient(180deg, rgba(var(--sul-rgb), 0.04), rgba(var(--sul-rgb), 0.16));
+    color: var(--sul);
+}
+
+/* Eixo vertical com o degradê Norte → Sul */
+.lat-map__axis {
+    position: absolute;
+    top: var(--pad);
+    bottom: var(--pad);
+    left: 34px;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--norte), var(--norte-2) 37%, var(--sul) 38%, var(--sul-2));
+}
+
+.lat-map__cities { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.lat-map__cities li,
+.lat-map__cut,
+.lat-map__marker {
+    position: absolute;
+    left: 0;
+    top: calc(var(--pad) + (var(--lat-top) - var(--lat)) / var(--lat-span) * (100% - 2 * var(--pad)));
+    transform: translateY(-50%);
+}
+
+.lat-map__cities li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 52px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g-ink-2);
+}
+.lat-map__cities li::before {
+    content: "";
+    position: absolute;
+    left: 31px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--g-ink-4);
+}
+.lat-map__cities small { font-size: 11px; font-weight: 500; color: var(--g-ink-4); font-variant-numeric: tabular-nums; }
+
+/* Linha de Coimbra */
+.lat-map__cut {
+    right: 0;
+    height: 0;
+    border-top: 1.5px dashed rgba(29, 29, 31, 0.35);
+}
+.lat-map__cut span {
+    position: absolute;
+    left: 52px;
+    top: -11px;
+    padding: 3px 9px;
+    border-radius: 980px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: #1d1d1f;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+}
+
+/* Ponto da localidade pesquisada (posicionado por cidades-latitude.js) */
+.lat-map__marker {
+    right: 0;
+    height: 0;
+    transition: top 0.6s var(--ease);
+}
+.lat-map__marker::before {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--sul);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 6px rgba(var(--sul-rgb), 0.22), 0 6px 14px rgba(0, 0, 0, 0.2);
+    animation: markerPulse 2s var(--ease) infinite;
+}
+.lat-map__marker.is-norte::before {
+    background: var(--norte);
+    box-shadow: 0 0 0 6px rgba(var(--norte-rgb), 0.22), 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+.lat-map__marker span {
+    position: absolute;
+    right: 12px;
+    top: -13px;
+    max-width: calc(100% - 150px);
+    padding: 4px 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 980px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--sul);
+    box-shadow: 0 6px 14px rgba(var(--sul-rgb), 0.3);
+}
+.lat-map__marker.is-norte span { background: var(--norte); box-shadow: 0 6px 14px rgba(var(--norte-rgb), 0.3); }
+
+@keyframes markerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
 }
 
 .brand-copy { padding: 0 6px; }
@@ -721,7 +853,7 @@ body.cidades-page { font-size: 15px; line-height: 1.45; }
     .app-panel { grid-template-columns: 1fr; }
     .side-panel { position: static; }
     .brand-block { flex-direction: row; align-items: center; }
-    .globe-frame { flex: 0 0 180px; }
+    .lat-map { flex: 0 0 300px; }
     .info-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 }
 
@@ -733,7 +865,7 @@ body.cidades-page { font-size: 15px; line-height: 1.45; }
     /* No telemóvel a pesquisa vem primeiro; a informação fica por baixo */
     .main-panel { order: -1; }
     .brand-block { flex-direction: column; align-items: stretch; }
-    .globe-frame { flex: none; aspect-ratio: 16 / 7; }
+    .lat-map { flex: none; height: 240px; }
     .input-shell { height: 56px; grid-template-columns: 46px minmax(0, 1fr) auto; }
     .city-input { font-size: 16px; }
     .verify-btn { height: 42px; padding: 0 16px 0 12px; }
