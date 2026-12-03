@@ -408,10 +408,10 @@ body.home-portal .modern-card {
     gap: 12px;
     grid-template-areas: none !important;
     grid-template-columns: none !important;
-    height: 84px;
+    height: auto;
     min-height: 84px;
-    max-height: 84px;
-    padding: 12px 12px 12px 12px !important;
+    max-height: none;
+    padding: 14px 12px 14px 14px !important;
     border-radius: 16px !important;
     border: 1px solid rgba(15, 23, 42, 0.06) !important;
     background: var(--hp-card) !important;
@@ -547,7 +547,7 @@ body.home-portal .modern-card .card-desc {
     color: var(--hp-ink-soft) !important;
     min-height: 0 !important;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -630,6 +630,11 @@ body.home-portal .portal-updates-actions {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+}
+
+body.home-portal .portal-updates-all,
+body.home-portal .portal-updates-refresh {
+    white-space: nowrap;
 }
 
 body.home-portal .portal-updates-all {
@@ -844,12 +849,14 @@ body.home-portal .sidebar-link.current-page {
 
 /* -------- Responsive -------- */
 @media (max-width: 1180px) {
+    /* !important: a regra base do layout também usa !important */
     body.home-portal .portal-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
     }
 
+    /* Com o painel de atualizações por baixo, os cartões ocupam a largura toda */
     body.home-portal .portal-cards.cards-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
     }
 
     body.home-portal .portal-updates.tools-nl {
