@@ -49,6 +49,12 @@ function calcular() {
     document.getElementById('totalComIva').textContent = totalComIva.toFixed(2) + ' €';
     document.getElementById('totalSemIva').textContent = totalSemIva.toFixed(2) + ' €';
     document.getElementById('totalIva').textContent = totalIva.toFixed(2) + ' €';
+
+    // Marca a verde os valores de saída que já têm resultado (diferentes de zero)
+    document.querySelectorAll('.valor-sem-iva, .valor-iva, #totalComIva, #totalSemIva, #totalIva').forEach(cell => {
+        const valor = parseFloat(cell.textContent.replace(',', '.')) || 0;
+        cell.classList.toggle('is-calculado', valor !== 0);
+    });
 }
 
 // Função para adicionar nova linha

@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora de IVA</title>
     <link rel="icon" type="image/svg+xml" href="/pages/icons/calculadora.svg">
+    <link rel="stylesheet" href="/css/glass.css">
     <link rel="stylesheet" href="/css/ServinformSite.css">
     <link rel="stylesheet" href="/css/SidebarMenu.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script>
         const usuarioLogado = localStorage.getItem('usuarioLogado');
         if (!usuarioLogado) {
@@ -18,7 +16,7 @@
         }
     </script>
 </head>
-<body>
+<body class="glass-ui iva-page">
     <div class="animated-bg" aria-hidden="true">
         <div class="bg-orb orb-1"></div>
         <div class="bg-orb orb-2"></div>

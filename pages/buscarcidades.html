@@ -6,6 +6,7 @@
   <title>Norte ou Sul · PT</title>
 
   <link rel="icon" type="image/svg+xml" href="/pages/icons/cidades.svg">
+  <link rel="stylesheet" href="/css/glass.css" />
   <link rel="stylesheet" href="/css/stylecidades.css" />
   <link rel="stylesheet" href="/css/SidebarMenu.css" />
 
@@ -16,7 +17,7 @@
     rel="stylesheet"
   />
 </head>
-<body>
+<body class="glass-ui cidades-page">
   <!-- Background decorativo -->
   <div class="app-bg" aria-hidden="true">
     <div class="bg-orb orb-1"></div>
@@ -34,16 +35,19 @@
       <aside class="side-panel card geo-hero" aria-label="Informação da aplicação">
 
         <div class="brand-block">
-          <div class="globe-frame" aria-hidden="true">
-            <img
-              class="globe-img"
-              src="/images/norte-sul-globe.jpg"
-              alt=""
-              width="640"
-              height="548"
-              decoding="async"
-            />
-            <div class="globe-glow"></div>
+          <!-- Régua de latitude: Norte em cima, Sul em baixo, corte em Coimbra -->
+          <div class="lat-map" aria-hidden="true">
+            <div class="lat-map__zone lat-map__zone--norte"><span>Norte</span></div>
+            <div class="lat-map__zone lat-map__zone--sul"><span>Sul</span></div>
+            <div class="lat-map__axis"></div>
+            <ul class="lat-map__cities">
+              <li style="--lat: 41.55">Braga <small>41.55°</small></li>
+              <li style="--lat: 41.15">Porto <small>41.15°</small></li>
+              <li style="--lat: 38.72">Lisboa <small>38.72°</small></li>
+              <li style="--lat: 37.02">Faro <small>37.02°</small></li>
+            </ul>
+            <div class="lat-map__cut" style="--lat: 40.2056"><span>Coimbra · 40.2056°</span></div>
+            <div class="lat-map__marker" id="latMarker" hidden><span id="latMarkerLabel"></span></div>
           </div>
 
           <div class="brand-copy">
@@ -329,5 +333,6 @@
   <script src="/JScripts/core/app-config.js"></script>
   <script src="/JScripts/SidebarMenu.js"></script>
   <script src="/JScripts/scriptcidades.js"></script>
+  <script src="/JScripts/cidades-latitude.js"></script>
 </body>
 </html>

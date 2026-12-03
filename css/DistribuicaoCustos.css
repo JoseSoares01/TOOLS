@@ -1,0 +1,470 @@
+/* =========================================================================
+   Distribuição de Custos — Glass UI
+   Usa os tokens de /css/glass.css (carregado antes deste ficheiro).
+   Classes geradas pelo script da página (row-index, row-actions-cell,
+   btn-duplicate-row, cell, num, delta up/down, changed-*, total-row) mantidas.
+   ========================================================================= */
+
+body.custos-page {
+    --g-accent: #107c41;
+    --g-accent-rgb: 16, 124, 65;
+
+    --c-up: #1f8a4c;
+    --c-up-rgb: 52, 199, 89;
+    --c-down: #c4302b;
+    --c-down-rgb: 255, 59, 48;
+    --c-warn: #9a5b00;
+    --c-warn-rgb: 255, 159, 10;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body { min-height: 100%; margin: 0; }
+
+body.custos-page {
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-x: hidden;
+}
+
+.custos-page :focus-visible { outline: none; box-shadow: 0 0 0 4px var(--g-accent-ring); }
+
+/* Fundo antigo (foto + logótipo Excel gigante) substituído pelo fundo do glass.css */
+.excel-bg { display: none; }
+
+/* ---------- Layout ---------- */
+.app-shell {
+    position: relative;
+    min-height: 100vh;
+    padding: 28px 24px 48px;
+}
+
+.main {
+    max-width: 1580px;
+    margin: 0 auto;
+    display: grid;
+    gap: 16px;
+}
+
+.glass {
+    background: var(--g-glass);
+    -webkit-backdrop-filter: var(--g-blur);
+    backdrop-filter: var(--g-blur);
+    border: 1px solid var(--g-glass-border);
+    border-radius: var(--g-radius-xl);
+    box-shadow: var(--g-shadow), var(--g-inner-light);
+}
+
+/* ---------- Barra de título + ações ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px 24px;
+}
+
+.title-block {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 14px;
+}
+
+.title-block h2,
+.title-block p { grid-column: 2; }
+
+/* Ícone tipo folha de cálculo */
+.title-block::before {
+    content: "";
+    grid-row: 1 / span 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background:
+        linear-gradient(#fff, #fff) 12px 14px / 24px 2px no-repeat,
+        linear-gradient(#fff, #fff) 12px 23px / 24px 2px no-repeat,
+        linear-gradient(#fff, #fff) 12px 32px / 24px 2px no-repeat,
+        linear-gradient(#fff, #fff) 23px 12px / 2px 24px no-repeat,
+        linear-gradient(145deg, #21a366, var(--g-accent));
+    box-shadow: 0 8px 18px rgba(var(--g-accent-rgb), 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.title-block h2 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--g-ink);
+}
+
+.title-block p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--g-ink-3);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn,
+.file-trigger,
+.select {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 980px;
+    border: 1px solid var(--g-hairline);
+    font: 600 13px/1 var(--g-font);
+    letter-spacing: -0.01em;
+    color: var(--g-ink);
+    background: var(--g-glass-strong);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s var(--g-ease), box-shadow 0.2s;
+}
+
+.btn:hover,
+.file-trigger:hover,
+.select:hover { background: #fff; }
+
+.btn:active,
+.file-trigger:active { transform: scale(0.96); }
+
+.btn.primary {
+    color: #fff;
+    background: var(--g-accent);
+    border-color: transparent;
+    box-shadow: 0 6px 16px var(--g-accent-ring);
+}
+
+.btn.primary:hover { background: var(--g-accent-strong); }
+
+.file-trigger,
+.btn.soft {
+    color: var(--g-accent-strong);
+    background: var(--g-accent-soft);
+    border-color: transparent;
+}
+
+.file-trigger:hover,
+.btn.soft:hover { background: rgba(var(--g-accent-rgb), 0.16); }
+
+.btn.warn {
+    color: var(--c-warn);
+    background: rgba(var(--c-warn-rgb), 0.14);
+    border-color: transparent;
+}
+
+.btn.warn:hover { background: rgba(var(--c-warn-rgb), 0.22); }
+
+.btn.ghost { color: var(--g-ink-2); background: rgba(255, 255, 255, 0.5); }
+
+.select {
+    padding-right: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath stroke='%2386868b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='M3 4.5L6 7.5L9 4.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+input[type="file"] { display: none; }
+
+/* ---------- Métricas ---------- */
+.grid-top {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.metric {
+    min-width: 0;
+    padding: 16px 18px;
+    border-radius: var(--g-radius-lg);
+    background: var(--g-glass);
+    -webkit-backdrop-filter: var(--g-blur);
+    backdrop-filter: var(--g-blur);
+    border: 1px solid var(--g-glass-border);
+    box-shadow: var(--g-shadow-sm), var(--g-inner-light);
+}
+
+.metric .label {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--g-ink-4);
+}
+
+.metric .value {
+    overflow: hidden;
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--g-ink);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.metric .sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--g-ink-4);
+}
+
+/* Alterações e total em destaque */
+.metric:nth-child(3) .value { color: var(--c-warn); }
+.metric:nth-child(4) { background: rgba(var(--g-accent-rgb), 0.08); border-color: rgba(var(--g-accent-rgb), 0.18); }
+.metric:nth-child(4) .value { color: var(--g-accent); }
+
+/* ---------- Painel da tabela ---------- */
+.panel { overflow: hidden; }
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 20px 12px;
+}
+
+.panel-head .left,
+.panel-head .right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-line {
+    padding: 0 20px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--g-ink-3);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--g-ink-2);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 980px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--g-hairline);
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot.green { background: #34c759; }
+.dot.red { background: #ff3b30; }
+.dot.yellow { background: #ff9f0a; }
+
+/* ---------- Tabela ---------- */
+.table-wrap {
+    max-height: 72vh;
+    overflow: auto;
+    background: rgba(255, 255, 255, 0.55);
+    border-top: 1px solid var(--g-hairline);
+    border-bottom: 1px solid var(--g-hairline);
+}
+
+#sheetTable {
+    width: 100%;
+    min-width: 1500px;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--g-ink);
+}
+
+#sheetTable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    padding: 11px 10px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--g-ink-3);
+    white-space: nowrap;
+    background: rgba(245, 245, 247, 0.92);
+    -webkit-backdrop-filter: var(--g-blur);
+    backdrop-filter: var(--g-blur);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-right: 1px solid var(--g-hairline);
+}
+
+#sheetTable tbody td {
+    min-width: 140px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.78);
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+#sheetTable tbody tr:hover td { background: #fff; }
+
+/* Nº da linha (fixo à esquerda) */
+.row-index {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    width: 56px;
+    min-width: 56px !important;
+    max-width: 56px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--g-ink-4);
+    background: #f5f5f7 !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+#sheetTable thead .row-index { z-index: 7; }
+
+/* Coluna do botão duplicar (fixa) */
+.row-actions-cell {
+    position: sticky;
+    left: 56px;
+    z-index: 5;
+    width: 48px;
+    min-width: 48px !important;
+    max-width: 48px;
+    padding: 4px !important;
+    text-align: center;
+    vertical-align: middle;
+    background: #f5f5f7 !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+#sheetTable thead .row-actions-cell { z-index: 7; padding: 8px 4px !important; }
+
+.btn-duplicate-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--g-hairline);
+    border-radius: 10px;
+    color: var(--g-accent);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.15s var(--g-ease), background 0.15s, color 0.15s;
+}
+
+.btn-duplicate-row:hover { color: #fff; background: var(--g-accent); transform: scale(1.06); }
+.btn-duplicate-row:active { transform: scale(0.94); }
+.btn-duplicate-row svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+/* Células editáveis */
+.cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    background: inherit;
+}
+
+.cell input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 64px 10px 12px;
+    border: 0;
+    outline: none;
+    font: 600 14px/1.2 var(--g-font);
+    color: var(--g-ink);
+    background: transparent;
+    transition: background 0.15s, box-shadow 0.15s;
+}
+
+.cell input:focus {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--g-accent);
+}
+
+.num input { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Diferença ao lado do valor alterado */
+.delta {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    display: none;
+    padding: 3px 7px;
+    border-radius: 980px;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.delta.up { display: inline-flex; color: var(--c-up); background: rgba(var(--c-up-rgb), 0.16); }
+.delta.down { display: inline-flex; color: var(--c-down); background: rgba(var(--c-down-rgb), 0.12); }
+
+#sheetTable td.changed-up { background: #eafaef !important; }
+#sheetTable td.changed-down { background: #fdeeee !important; }
+#sheetTable td.changed-neutral { background: #fff6e5 !important; }
+
+/* Linha de totais */
+#sheetTable .total-row td,
+#sheetTable .total-row .row-index,
+#sheetTable .total-row .row-actions-cell {
+    font-weight: 700;
+    background: #e9f5ee !important;
+    border-top: 1px solid rgba(var(--g-accent-rgb), 0.25);
+}
+
+#sheetTable .total-row .cell input { font-weight: 700; color: var(--g-accent); }
+
+.footer-note {
+    padding: 12px 20px 18px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--g-ink-4);
+}
+
+/* ---------- Ecrãs médios ---------- */
+@media (max-width: 1100px) {
+    .grid-top { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+}
+
+/* ---------- Telemóvel ---------- */
+@media (max-width: 720px) {
+    .app-shell { padding: 14px 12px 32px; }
+    .grid-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .metric { padding: 12px 14px; }
+    .metric .value { font-size: 18px; }
+    .topbar,
+    .panel-head { padding: 16px; }
+    .title-block::before { width: 40px; height: 40px; border-radius: 12px; background-size: 0 0, 0 0, 0 0, 0 0, 100% 100%; }
+    .actions .btn,
+    .actions .file-trigger { flex: 1 1 auto; }
+    .status-line,
+    .footer-note { padding-left: 16px; padding-right: 16px; }
+}

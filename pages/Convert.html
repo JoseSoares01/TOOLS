@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Conversor de Imagens para PDF</title>
     <link rel="icon" type="image/svg+xml" href="/pages/icons/convert.svg">
+    <link rel="stylesheet" href="/css/glass.css" />
     <link rel="stylesheet" href="/css/Convert.css" />
     <link rel="stylesheet" href="/css/SidebarMenu.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
         const usuarioLogado = localStorage.getItem('usuarioLogado');
@@ -19,7 +17,7 @@
         }
     </script>
 </head>
-<body>
+<body class="glass-ui convert-page">
     <!-- Fundo animado -->
     <div class="animated-bg" aria-hidden="true">
         <div class="bg-orb orb-1"></div>
@@ -45,10 +43,18 @@
 
                 <div class="header-copy">
                     <p class="eyebrow">Ferramenta de conversão</p>
-                    <h1>Conversor de Imagens para PDF</h1>
+                    <h1>Conversor de Imagens para <span class="accent">PDF</span></h1>
                     <p class="subtitle">
                         Adicione imagens, organize a ordem e exporte tudo num único PDF.
                     </p>
+                </div>
+
+                <div class="cv-art" aria-hidden="true">
+                    <div class="cv-art__photo cv-art__photo--1"></div>
+                    <div class="cv-art__photo cv-art__photo--2"></div>
+                    <div class="cv-art__photo cv-art__photo--3"></div>
+                    <span class="cv-art__arrow">→</span>
+                    <div class="cv-art__pdf">PDF</div>
                 </div>
             </header>
 
