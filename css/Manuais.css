@@ -103,6 +103,7 @@ body.manuais-page { overflow: hidden; }
     display: flex;
     align-items: center;
     gap: 0;
+    width: max-content; /* o mapa pode ser mais largo que o ecrã (arrasta-se); sem isto os ramos encolhiam e os nós ficavam cortados */
     padding: 40px 48px 80px;
     transform-origin: 0 0;
 }
@@ -131,6 +132,10 @@ body.manuais-page { overflow: hidden; }
 }
 
 .mm-branch { position: relative; }
+
+.mm-tree,
+.mm-branch,
+.mm-children-outer.is-expanded { flex-shrink: 0; }
 
 .mm-node-wrap { position: relative; flex-shrink: 0; }
 
