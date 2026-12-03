@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gerador de QR Code | Trivalor</title>
     <link rel="icon" type="image/svg+xml" href="/pages/icons/qrcode.svg">
-    <link rel="stylesheet" href="/css/Trivalor.css?v=20260929d">
+    <link rel="stylesheet" href="/css/glass.css">
+    <link rel="stylesheet" href="/css/Trivalor.css?v=20261203a">
     <link rel="stylesheet" href="/css/SidebarMenu.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
     <script>
         const usuarioLogado = localStorage.getItem('usuarioLogado');
@@ -19,7 +17,7 @@
         }
     </script>
 </head>
-<body>
+<body class="glass-ui trivalor-page">
 
     <div class="animated-bg" aria-hidden="true">
         <div class="bg-orb orb-1"></div>
@@ -95,14 +93,24 @@
                 </div>
 
                 <div class="tv-hero__aside">
-                    <div class="hero-illustration" aria-hidden="true">
-                        <img
-                            src="/images/trivalor-hero-qr.png"
-                            alt=""
-                            width="1939"
-                            height="811"
-                            decoding="async"
-                        >
+                    <div class="tv-doc" aria-hidden="true">
+                        <div class="tv-doc__sheet">
+                            <div class="tv-doc__head"></div>
+                            <div class="tv-doc__line"></div>
+                            <div class="tv-doc__line"></div>
+                            <div class="tv-doc__line"></div>
+                            <div class="tv-doc__line"></div>
+                            <div class="tv-doc__total"><small>Total</small>1 248,90 €</div>
+                        </div>
+                        <div class="tv-doc__qr">
+                            <svg viewBox="0 0 21 21" fill="currentColor" shape-rendering="crispEdges">
+                                    <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z" fill-rule="evenodd"/>
+                                    <path d="M14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3z" fill-rule="evenodd"/>
+                                    <path d="M0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/>
+                                    <path d="M8 0h2v2H8zM11 1h2v2h-2zM8 3h1v3H8zM10 4h3v2h-3zM9 8h3v1H9zM0 8h2v2H0zM3 9h3v2H3zM8 10h2v3H8zM11 10h2v2h-2zM14 8h2v2h-2zM17 8h4v2h-4zM14 11h3v2h-3zM18 11h3v1h-3zM8 14h3v2H8zM12 14h2v3h-2zM15 14h2v2h-2zM18 14h3v3h-3zM8 17h2v4H8zM11 18h3v3h-3zM15 17h2v2h-2zM16 19h5v2h-5zM0 11h2v2H0z"/>
+                                </svg>
+                        </div>
+                        <span class="tv-doc__badge">✓ QR fiscal</span>
                     </div>
                 </div>
             </section>
