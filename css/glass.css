@@ -1,0 +1,151 @@
+/* =========================================================================
+   Servinform · Glass UI
+   Base visual partilhada pelas ferramentas (estilo Apple, vidro translúcido).
+
+   Como usar numa ferramenta:
+   1. <link rel="stylesheet" href="/css/glass.css"> ANTES do CSS da página.
+   2. <body class="glass-ui ..."> para ativar o fundo.
+   3. Definir a cor de destaque da ferramenta, por exemplo:
+        body.glass-ui { --g-accent: #0a8a6a; --g-accent-rgb: 10, 138, 106; }
+   4. Usar os tokens (--g-*) no CSS da página ou as classes .g-* abaixo.
+   ========================================================================= */
+
+:root {
+    /* Tipografia: San Francisco no Mac/iPhone, Inter/Segoe no resto */
+    --g-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        Inter, "Segoe UI", system-ui, sans-serif;
+    --g-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    /* Texto */
+    --g-ink: #1d1d1f;
+    --g-ink-2: #424245;
+    --g-ink-3: #6e6e73;
+    --g-ink-4: #86868b;
+
+    /* Destaque (cada ferramenta pode mudar) */
+    --g-accent: #0071e3;
+    --g-accent-rgb: 0, 113, 227;
+
+    /* Estados */
+    --g-good: #1f9d55;
+    --g-good-soft: rgba(52, 199, 89, 0.12);
+    --g-warn: #8a5a00;
+    --g-warn-soft: rgba(255, 159, 10, 0.14);
+    --g-bad: #c4302b;
+    --g-bad-soft: rgba(255, 59, 48, 0.1);
+
+    /* Vidro */
+    --g-glass: rgba(255, 255, 255, 0.62);
+    --g-glass-strong: rgba(255, 255, 255, 0.82);
+    --g-glass-weak: rgba(255, 255, 255, 0.42);
+    --g-glass-border: rgba(255, 255, 255, 0.7);
+    --g-hairline: rgba(0, 0, 0, 0.08);
+    --g-blur: saturate(180%) blur(24px);
+
+    /* Forma e profundidade */
+    --g-radius-xl: 28px;
+    --g-radius-lg: 22px;
+    --g-radius-md: 14px;
+    --g-radius-sm: 10px;
+    --g-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.02),
+        0 8px 24px rgba(15, 23, 42, 0.06),
+        0 24px 60px rgba(15, 23, 42, 0.06);
+    --g-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(15, 23, 42, 0.05);
+    --g-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    --g-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tons derivados do destaque. Declarados também no body para seguirem
+   a cor que cada ferramenta define (senão ficavam com o azul do :root). */
+:root,
+body.glass-ui {
+    --g-accent-strong: color-mix(in srgb, var(--g-accent) 82%, #000);
+    --g-accent-soft: rgba(var(--g-accent-rgb), 0.1);
+    --g-accent-ring: rgba(var(--g-accent-rgb), 0.22);
+}
+
+/* ---------- Fundo com cor suave (o vidro precisa de algo por trás) ---------- */
+body.glass-ui {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--g-font);
+    color: var(--g-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f5f5f7;
+    background-image:
+        radial-gradient(900px 600px at 8% -10%, rgba(var(--g-accent-rgb), 0.16), transparent 60%),
+        radial-gradient(800px 700px at 100% 0%, rgba(120, 140, 255, 0.14), transparent 60%),
+        radial-gradient(900px 800px at 60% 110%, rgba(255, 170, 200, 0.14), transparent 60%);
+    background-attachment: fixed;
+}
+
+/* ---------- Componentes reutilizáveis ---------- */
+.g-glass {
+    background: var(--g-glass);
+    -webkit-backdrop-filter: var(--g-blur);
+    backdrop-filter: var(--g-blur);
+    border: 1px solid var(--g-glass-border);
+    border-radius: var(--g-radius-lg);
+    box-shadow: var(--g-shadow), var(--g-inner-light);
+}
+
+.g-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 8px 18px;
+    border-radius: 980px;
+    border: 1px solid transparent;
+    font: 600 13px/1.2 var(--g-font);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s var(--g-ease), transform 0.2s var(--g-ease), box-shadow 0.2s var(--g-ease);
+}
+.g-btn:active { transform: scale(0.97); }
+.g-btn--primary { background: var(--g-accent); color: #fff; box-shadow: 0 6px 16px var(--g-accent-ring); }
+.g-btn--primary:hover { background: var(--g-accent-strong); }
+.g-btn--tinted { background: var(--g-accent-soft); color: var(--g-accent-strong); }
+.g-btn--glass { background: var(--g-glass-strong); color: var(--g-ink); border-color: var(--g-hairline); }
+
+.g-input {
+    width: 100%;
+    padding: 10px 12px;
+    font: 400 14px/1.3 var(--g-font);
+    color: var(--g-ink);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--g-hairline);
+    border-radius: var(--g-radius-sm);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.g-input:focus { border-color: var(--g-accent); box-shadow: 0 0 0 4px var(--g-accent-ring); }
+
+.g-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 980px;
+    font: 600 11px/1 var(--g-font);
+    background: var(--g-accent-soft);
+    color: var(--g-accent-strong);
+}
+
+/* Browsers sem backdrop-filter: vidro mais opaco para manter legibilidade */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --g-glass: rgba(255, 255, 255, 0.94);
+        --g-glass-strong: #fff;
+        --g-glass-weak: rgba(255, 255, 255, 0.85);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .g-btn { transition: none; }
+}
