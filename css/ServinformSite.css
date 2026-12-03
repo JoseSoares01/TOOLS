@@ -315,6 +315,10 @@ body.iva-page {
 
 #totalIva { color: #a5a4ff !important; }
 
+/* Valores de saída depois do cálculo: verde */
+#calculadoraTable td.is-calculado { color: var(--g-good); }
+#calculadoraTable .total-row th.is-calculado { color: #30d158 !important; }
+
 /* ---------- Campos ---------- */
 .taxa-select,
 .valor-com-iva {
