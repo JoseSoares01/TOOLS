@@ -333,11 +333,18 @@
                     <div class="qr-quick-actions">
                         <button
                             type="button"
-                            class="btn btn-ghost"
-                            onclick="(function(){var n=document.querySelector('#qrcode img,#qrcode canvas'); if(!n){alert('Gere o QR primeiro.'); return;} var a=document.createElement('a'); a.download='qr-trivalor.png'; if(n.tagName==='CANVAS'){a.href=n.toDataURL('image/png');} else {a.href=n.src;} a.click();})()"
+                            class="btn btn-ghost copy-qr-btn"
+                            id="btnDescarregarQr"
+                            onclick="(function(b){var n=document.querySelector('#qrcode img,#qrcode canvas'); if(!n){alert('Gere o QR primeiro.'); return;} var a=document.createElement('a'); a.download='qr-trivalor.png'; if(n.tagName==='CANVAS'){a.href=n.toDataURL('image/png');} else {a.href=n.src;} a.click(); b.classList.add('copied'); clearTimeout(b._t); b._t=setTimeout(function(){b.classList.remove('copied');},2000);})(this)"
                         >
-                            <ion-icon name="download-outline"></ion-icon>
-                            <span>Descarregar</span>
+                            <span class="copy-qr-btn__idle">
+                                <ion-icon name="download-outline" class="copy-icon"></ion-icon>
+                                <strong class="copy-text">Descarregar</strong>
+                            </span>
+                            <span class="copy-label">
+                                <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+                                <span>Descarregado!</span>
+                            </span>
                         </button>
                         <button type="button" class="btn btn-ghost copy copy-qr-btn" data-copy="#qr_data" aria-live="polite">
                             <span class="copy-qr-btn__idle">

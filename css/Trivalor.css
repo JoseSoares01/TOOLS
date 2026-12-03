@@ -855,7 +855,15 @@ select.espaco-fiscal-select:focus,
     border-color: var(--g-hairline);
 }
 
-.btn-ghost:hover { background: #fff; }
+.btn-ghost:hover { background: #fff; border-color: rgba(0, 0, 0, 0.14); }
+
+/* Efeito ao carregar: fica com a cor de destaque */
+.btn-ghost:active {
+    color: var(--g-accent-strong);
+    background: var(--g-accent-soft);
+    border-color: var(--g-accent);
+    transform: scale(0.95);
+}
 
 .btn-full { width: 100%; }
 .btn-icon { font-size: 18px; }
@@ -939,9 +947,11 @@ select.espaco-fiscal-select:focus,
 .qr-actions { margin-top: auto; }
 
 /* Botão copiar (JS: .copy / .copied) */
-.copy { position: relative; overflow: hidden; }
+.copy,
+.copy-qr-btn { position: relative; overflow: hidden; }
 
-.copy .copy-label {
+.copy .copy-label,
+.copy-qr-btn .copy-label {
     position: absolute;
     inset: 0;
     z-index: 3;
