@@ -37,16 +37,30 @@ function prepare(raw,filename){state.raw=raw.filter(a=>Array.isArray(a)&&a.some(
  mappingOption($('mapPercent'),headers,mapping.pct,false);mappingOption($('mapNet'),headers,mapping.net,false);mappingOption($('mapRate'),headers,mapping.rate,false);mappingOption($('mapGross'),headers,mapping.gross,true);mappingOption($('mapDescription'),headers,mapping.description,true);$('headerRow').value=state.header+1;$('mapping').hidden=false;
  if(mapping.pct>=0&&mapping.net>=0&&mapping.rate>=0)applyMapping();else notify('Ficheiro lido. Identifica as colunas de percentagem, sem IVA e taxa de IVA e clica em Aplicar importação.');
 }
-function applyMapping(){const start=Number($('headerRow').value)||1,headerIdx=Math.max(0,start-1),p=Number($('mapPercent').value),v=Number($('mapNet').value),t=Number($('mapRate').value),g=Number($('mapGross').value),d=Number($('mapDescription').value);const arr=[];
+function applyMapping(){const start=Number($('headerRow').value)||1,headerIdx=Math.max(0,start-1),p=Number($('mapPercent').value),v=Number($('mapNet').value),t=Number($('mapRate').value),g=Number($('mapGross').value),d=Number($('mapDescription').value);const arr=[],negatives=[];
  for(let i=headerIdx+1;i<state.raw.length;i++){
   const row=state.raw[i],un=units(row[p]),net=cents(row[v]),rt=rate(row[t]),gr=g>=0?cents(row[g]):NaN;
-  if(!Number.isInteger(un)||!Number.isInteger(net)||!Number.isFinite(rt)||net<0||rt<0||rt>100)continue;
-  if(un>1000000||un<0)continue;
+  if(!Number.isInteger(un)||!Number.isInteger(net)||!Number.isFinite(rt)||rt<0||rt>100)continue;
+  if(Math.abs(un)>1000000)continue;
   const desc=d>=0?String(row[d]??'').trim():'';
-  arr.push({sourceRow:i+1,label:desc||`Linha ${i+1}`,units:un,net,rate:rt,importedGross:Number.isInteger(gr)?gr:null});
+  // chave = restantes colunas (conta, centro de custo, texto...) para encontrar o par de um estorno
+  const key=row.map((x,j)=>j===p||j===v||j===g?'':normalize(x)).join('|');
+  const item={sourceRow:i+1,label:desc||`Linha ${i+1}`,units:un,net,rate:rt,importedGross:Number.isInteger(gr)?gr:null,_key:key};
+  if(net<0||un<0)negatives.push(item);else arr.push(item);
  }
+ // Linhas negativas (estornos/anulações): descontar na linha positiva correspondente
+ let netted=0;const unmatched=[];
+ for(const neg of negatives){
+  const same=arr.filter(r=>r.rate===neg.rate&&r.net>=-neg.net&&r.units>=-neg.units);
+  const pick=same.find(r=>r._key===neg._key&&r.net===-neg.net)||same.find(r=>r._key===neg._key)||same.find(r=>r.net===-neg.net&&r.units===-neg.units);
+  if(!pick){unmatched.push(neg);continue}
+  pick.net+=neg.net;pick.units+=neg.units;
+  if(pick.importedGross!=null&&neg.importedGross!=null)pick.importedGross+=neg.importedGross;
+  netted++;
+ }
+ for(let k=arr.length-1;k>=0;k--){delete arr[k]._key;if(arr[k].net===0&&arr[k].units===0)arr.splice(k,1)}
  if(!arr.length){notify('Não encontrei linhas válidas. Verifica a correspondência das colunas e a linha de cabeçalhos.','error');return}
- state.rows=arr;state.results=null;$('dataPanel').hidden=false;$('targetPanel').hidden=false;$('resultPanel').hidden=true;refreshRows();const total=arr.reduce((s,r)=>s+r.net,0),gross=arr.reduce((s,r)=>s+SS.gross(r.net,r.rate),0);$('targetNet').value=fmt(total);const suggestedGross=suggestInvoiceGross(arr);$('targetGross').value=fmt(suggestedGross);renderGroups();notify(`${arr.length} linhas importadas de ${state.filename}. Total atual ${fmt(gross)} €; total de fatura sugerido ${fmt(suggestedGross)} € (IVA por subtotal). Confirma os valores antes de calcular.`);$('dataPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ state.rows=arr;state.results=null;$('dataPanel').hidden=false;$('targetPanel').hidden=false;$('resultPanel').hidden=true;refreshRows();const total=arr.reduce((s,r)=>s+r.net,0),gross=arr.reduce((s,r)=>s+SS.gross(r.net,r.rate),0);$('targetNet').value=fmt(total);const suggestedGross=suggestInvoiceGross(arr);$('targetGross').value=fmt(suggestedGross);renderGroups();const negTxt=(netted?` ${netted} linha${netted>1?'s':''} negativa${netted>1?'s':''} (estorno) descontada${netted>1?'s':''} na linha correspondente.`:'')+(unmatched.length?` ATENÇÃO: ${unmatched.length} linha${unmatched.length>1?'s':''} negativa${unmatched.length>1?'s':''} sem par (${unmatched.map(x=>'linha '+x.sourceRow).join(', ')}) não ${unmatched.length>1?'foram contadas':'foi contada'} — confirma o total.`:'');notify(`${arr.length} linhas importadas de ${state.filename}. Total atual ${fmt(gross)} €; total de fatura sugerido ${fmt(suggestedGross)} € (IVA por subtotal).${negTxt} Confirma os valores antes de calcular.`,unmatched.length?'error':'good');$('dataPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function refreshRows(){const rows=state.rows;$('rowsCount').textContent=`${rows.length} linhas · Podes editar os campos se a importação não corresponder ao SAP.`;
  const body=$('sourceTable').querySelector('tbody');body.innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td><input class="name" value="${esc(r.label)}" data-idx="${i}" data-key="label" aria-label="Descrição linha ${i+1}"></td><td><input value="${pct(r.units)}" data-idx="${i}" data-key="units" aria-label="Percentagem linha ${i+1}"></td><td><input value="${fmt(r.net)}" data-idx="${i}" data-key="net" aria-label="Sem IVA linha ${i+1}"></td><td><input value="${rateFmt(r.rate)}" data-idx="${i}" data-key="rate" aria-label="IVA linha ${i+1}"></td><td><b>${fmt(SS.gross(r.net,r.rate))}</b></td><td><button class="remove-row" data-remove="${i}" title="Remover linha">×</button></td></tr>`).join('');
