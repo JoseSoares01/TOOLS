@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Ícone da ferramenta: quadrado arredondado na cor da ferramenta, símbolo branco -->
+  <defs>
+    <linearGradient id="gdashboard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f4f50"/>
+      <stop offset="1" stop-color="#1d1d1f"/>
+    </linearGradient>
+  </defs>
+  <rect width="24" height="24" rx="6" fill="url(#gdashboard)"/>
+  <g transform="translate(4.2 4.2) scale(0.65)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="7" height="9" rx="1.5"/>
   <rect x="14" y="3" width="7" height="5" rx="1.5"/>
   <rect x="14" y="12" width="7" height="9" rx="1.5"/>
   <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+  </g>
 </svg>

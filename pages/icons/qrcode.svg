@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="3" y="3" width="7" height="7" rx="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Ícone da ferramenta: quadrado arredondado na cor da ferramenta, símbolo branco -->
+  <defs>
+    <linearGradient id="gqrcode" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#409fbb"/>
+      <stop offset="1" stop-color="#0a84a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="24" height="24" rx="6" fill="url(#gqrcode)"/>
+  <g transform="translate(4.2 4.2) scale(0.65)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="7" height="7" rx="1"/>
   <rect x="14" y="3" width="7" height="7" rx="1"/>
   <rect x="3" y="14" width="7" height="7" rx="1"/>
   <path d="M14 14h3v3h-3zM18 14h3M14 18h3M18 18h3v3"/>
+  </g>
 </svg>
