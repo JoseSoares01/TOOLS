@@ -6,17 +6,14 @@
     <title>Ferramentas Servinform</title>
 
     <link rel="icon" type="image/svg+xml" href="/pages/icons/dashboard.svg">
-    <link rel="stylesheet" href="/css/Style-tools.css" />
+    <link rel="stylesheet" href="/css/glass.css" />
     <link rel="stylesheet" href="/css/SidebarMenu.css" />
-    <link rel="stylesheet" href="/css/Tools-home.css" />
+    <link rel="stylesheet" href="/css/Home.css" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="https://t.contentsquare.net/uxa/7e44cf3c58e76.js"></script>
 </head>
 
-<body class="fade-in home-portal" data-theme="morning">
+<body class="glass-ui home-portal home-app fade-in" data-theme="morning">
 
     <div id="preloader" aria-hidden="true">
         <div class="spinner"></div>
@@ -24,19 +21,22 @@
 
     <div class="overlay"></div>
 
-    <div class="animated-bg home-portal-bg" aria-hidden="true">
-        <canvas id="hero-canvas"></canvas>
-        <div class="portal-blob portal-blob--1"></div>
-        <div class="portal-blob portal-blob--2"></div>
-        <div class="portal-blob portal-blob--3"></div>
+    <div class="aurora" aria-hidden="true">
+        <span class="aurora__blob aurora__blob--1"></span>
+        <span class="aurora__blob aurora__blob--2"></span>
+        <span class="aurora__blob aurora__blob--3"></span>
+        <span class="aurora__blob aurora__blob--4"></span>
+        <div class="aurora__grid"></div>
     </div>
 
-    <main class="dashboard-shell portal-shell">
+    <main class="dashboard-shell portal-shell home">
         <header class="portal-topbar">
             <div class="portal-brand">
-                <strong>Servinform</strong>
-                <span class="portal-brand-sep">|</span>
-                <span class="portal-brand-sub">PORTAL INTERNO</span>
+                <span class="portal-brand-mark" aria-hidden="true"></span>
+                <span class="portal-brand-copy">
+                    <strong>Servinform</strong>
+                    <span class="portal-brand-sub">Portal interno</span>
+                </span>
             </div>
 
             <div class="portal-topbar-right">
@@ -68,11 +68,36 @@
             </div>
         </header>
 
-        <section class="portal-hero">
-            <h1>Ferramentas Servinform</h1>
-            <p class="portal-hero-sub">
-                Aceda rapidamente às ferramentas operacionais, fiscais e documentais da plataforma.
-            </p>
+        <section class="portal-hero home-hero">
+            <div class="home-hero__copy">
+                <p class="home-greet"><span class="home-greet__dot" aria-hidden="true"></span><span id="homeGreeting">Olá</span></p>
+                <h1 class="home-title">
+                    <span class="home-title__line">Hoje vamos</span>
+                    <span class="home-title__line">
+                        <span class="home-rotator" aria-hidden="true">
+                            <span class="home-rotator__word">faturar</span>
+                            <span class="home-rotator__word">calcular</span>
+                            <span class="home-rotator__word">converter</span>
+                            <span class="home-rotator__word">organizar</span>
+                            <span class="home-rotator__word">faturar</span>
+                        </span>
+                        <span class="sr-only">trabalhar</span>
+                    </span>
+                </h1>
+                <p class="portal-hero-sub">
+                    Todas as ferramentas operacionais, fiscais e documentais da Servinform num só sítio.
+                </p>
+            </div>
+
+            <aside class="home-recent" aria-labelledby="homeRecentTitle">
+                <div class="home-recent__head">
+                    <h2 class="home-recent__title" id="homeRecentTitle">Continuar</h2>
+                    <span class="home-recent__hint">Abertas recentemente</span>
+                </div>
+                <div class="home-recent__list" id="homeRecentList">
+                    <p class="home-recent__empty">As ferramentas que abrir aparecem aqui, para voltar num clique.</p>
+                </div>
+            </aside>
         </section>
 
         <section class="portal-toolbar" aria-label="Pesquisa e filtros">
@@ -95,6 +120,7 @@
 
             <div class="portal-filters-row">
                 <div class="portal-filters" role="tablist" aria-label="Categorias">
+                    <span class="portal-filters__pill" aria-hidden="true"></span>
                     <button type="button" class="portal-filter is-active" data-filter="all" role="tab" aria-selected="true">Todas</button>
                     <button type="button" class="portal-filter" data-filter="fiscal" role="tab" aria-selected="false">
                         <img class="portal-filter-icon" src="/pages/icons/filter-tag.svg" alt="" aria-hidden="true">
@@ -118,103 +144,121 @@
 
         <div class="portal-layout">
             <section class="cards-container portal-cards" id="toolsGrid" aria-label="Ferramentas">
-                <article class="modern-card show card-tone-1" data-url="Trivalor" data-category="fiscal" data-search="gerador qr trivalor fiscal">
+                <article style="--tool: #0a84a8; --tool-rgb: 10, 132, 168;" class="modern-card show app-card home-card--wide" data-url="Trivalor" data-category="fiscal" data-search="gerador qr trivalor fiscal">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/01-qr.png" alt="">
+                        <img src="/pages/icons/qrcode.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Fiscal</span>
                         <h3 class="card-title">Gerador QR Trivalor</h3>
                         <p class="card-desc">Gere códigos QR fiscais de forma rápida e padronizada.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
 
-                <article class="modern-card show card-tone-3" data-url="SplitPDF" data-category="documentos" data-search="editar pdfs documentos merge split">
+                <article style="--tool: #e0312b; --tool-rgb: 224, 49, 43;" class="modern-card show app-card" data-url="SplitPDF" data-category="documentos" data-search="editar pdfs documentos merge split">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/02-pdf.png" alt="">
+                        <img src="/pages/icons/pdf.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Documentos</span>
                         <h3 class="card-title">Editar PDFs</h3>
                         <p class="card-desc">Mescle, separe e organize documentos PDF.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
 
-                <article class="modern-card show card-tone-4" data-url="Convert" data-category="documentos" data-search="conversor imagens pdf">
+                <article style="--tool: #e07000; --tool-rgb: 224, 112, 0;" class="modern-card show app-card" data-url="Convert" data-category="documentos" data-search="conversor imagens pdf">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/03-imagens.png" alt="">
+                        <img src="/pages/icons/convert.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Documentos</span>
                         <h3 class="card-title">Conversor de Imagens</h3>
                         <p class="card-desc">Converta imagens em PDF com pré-visualização e ordem.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
 
-                <article class="modern-card show card-tone-5" data-url="ServinformSite" data-category="fiscal" data-search="calculadora iva financeiro">
+                <article style="--tool: #5e5ce6; --tool-rgb: 94, 92, 230;" class="modern-card show app-card" data-url="ServinformSite" data-category="fiscal" data-search="calculadora iva financeiro">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/04-iva.png" alt="">
+                        <img src="/pages/icons/calculadora.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Fiscal</span>
                         <h3 class="card-title">Calculadora IVA</h3>
                         <p class="card-desc">Calcule IVA para faturação e conferência de valores.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
 
-                <article class="modern-card show card-tone-1" data-url="winzinkemails" data-category="fiscal" data-search="distribuicao custos">
+                <article style="--tool: #107c41; --tool-rgb: 16, 124, 65;" class="modern-card show app-card home-card--wide" data-url="winzinkemails" data-category="fiscal" data-search="distribuicao custos">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/05-custos.png" alt="">
+                        <img src="/pages/icons/custos.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Fiscal</span>
                         <h3 class="card-title">Distribuição de Custos</h3>
                         <p class="card-desc">Edite e exporte ficheiros de distribuição de custos.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
 
-                <article class="modern-card show card-tone-2" data-url="buscarcidades" data-category="utilitarios" data-search="encontrar cidades norte sul">
+                <article style="--tool: #ff375f; --tool-rgb: 255, 55, 95;" class="modern-card show app-card" data-url="buscarcidades" data-category="utilitarios" data-search="encontrar cidades norte sul">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/06-cidades.png" alt="">
+                        <img src="/pages/icons/cidades.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Utilitários</span>
                         <h3 class="card-title">Encontrar Cidades</h3>
                         <p class="card-desc">Identifique rapidamente Norte, Sul ou Ilhas.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
 
-                <article class="modern-card show card-tone-1" data-url="Pedidos" data-category="utilitarios" data-search="pedidos contactos email">
+                <article style="--tool: #0071e3; --tool-rgb: 0, 113, 227;" class="modern-card show app-card" data-url="Pedidos" data-category="utilitarios" data-search="pedidos contactos email">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/07-pedidos.png" alt="">
+                        <img src="/pages/icons/email.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Utilitários</span>
                         <h3 class="card-title">Pedidos</h3>
                         <p class="card-desc">Consulte contactos e copie e-mails de pedido.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
 
-                <article class="modern-card show card-tone-2" data-url="Manuais" data-category="documentos" data-search="manuais documentacao facturas">
+                <article style="--tool: #8e44ad; --tool-rgb: 142, 68, 173;" class="modern-card show app-card" data-url="Manuais" data-category="documentos" data-search="manuais documentacao facturas">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/08-manuais.png" alt="">
+                        <img src="/pages/icons/manuais.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Documentos</span>
                         <h3 class="card-title">Manuais</h3>
                         <p class="card-desc">Fluxos de facturas, Papel Zero e codificação.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
 
-                <article class="modern-card show card-tone-3" data-url="SAPAjustador" data-category="fiscal" data-search="sap ajustador distribuicao custos iva percentagens fatura">
+                <article style="--tool: #0a8a6a; --tool-rgb: 10, 138, 106;" class="modern-card show app-card home-card--wide" data-url="SAPAjustador" data-category="fiscal" data-search="sap ajustador distribuicao custos iva percentagens fatura">
                     <div class="card-icon card-icon--app" aria-hidden="true">
-                        <img src="/images/portal-icons/09-sap.png" alt="">
+                        <img src="/pages/icons/sap-ajustador.svg" alt="">
                     </div>
                     <div class="card-content">
+                        <span class="app-card__tag">Fiscal</span>
                         <h3 class="card-title">SAP Ajustador</h3>
                         <p class="card-desc">Ajusta percentagens SAP com o mínimo de alterações e IVA certo.</p>
                     </div>
-                    <span class="card-chevron" aria-hidden="true"></span>
+                    <span class="app-card__go" aria-hidden="true">Abrir <span class="app-card__arrow">→</span></span>
+                    <span class="app-card__spot" aria-hidden="true"></span>
                 </article>
             </section>
 
@@ -251,5 +295,6 @@
     <script src="/JScripts/tools-changelog.js"></script>
     <script src="/JScripts/script-tools.js"></script>
     <script src="/JScripts/tools-home.js"></script>
+    <script src="/JScripts/home-motion.js"></script>
 </body>
 </html>

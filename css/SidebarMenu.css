@@ -932,3 +932,25 @@ body.page-enter {
         left: 20px;
     }
 }
+
+/* =========================
+   ÍCONES COLORIDOS POR FERRAMENTA
+   Cada ícone (pages/icons/*.svg) já traz a cor da ferramenta: quadrado
+   arredondado colorido com símbolo branco. Não aplicar filtros de cor,
+   em nenhum tema, para cada ferramenta ser fácil de reconhecer.
+========================= */
+.sidebar .sidebar-icon,
+.sidebar[data-theme] .sidebar-icon {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    filter: none !important;
+    opacity: 1 !important;
+    border-radius: 7px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+}
+
+.sidebar .sidebar-link.current-page .sidebar-icon {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 3px 10px rgba(15, 23, 42, 0.25);
+}

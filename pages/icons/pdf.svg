@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Ícone da ferramenta: quadrado arredondado na cor da ferramenta, símbolo branco -->
+  <defs>
+    <linearGradient id="gpdf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e75e5a"/>
+      <stop offset="1" stop-color="#e0312b"/>
+    </linearGradient>
+  </defs>
+  <rect width="24" height="24" rx="6" fill="url(#gpdf)"/>
+  <g transform="translate(4.2 4.2) scale(0.65)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
   <path d="M14 2v6h6M9 13h6M9 17h6M9 9h2"/>
+  </g>
 </svg>
