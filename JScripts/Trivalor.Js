@@ -1181,11 +1181,6 @@ function verificarPaisUE() {
     }
 }
 
-function togglePaisCheck() {
-    const container = document.querySelector('.pais-check-container');
-    container.classList.toggle('minimized');
-}
-
 // ===== FUNÇÕES DA CALCULADORA DE IVA =====
 
 function calcularIVA() {

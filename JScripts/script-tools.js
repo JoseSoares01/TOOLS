@@ -166,32 +166,6 @@ window.addEventListener("load", () => {
 /* =========================
    6. NAVEGAÇÃO
 ========================= */
-function realizarLogin(usuario, senha) {
-    if (usuario === "admin" && senha === "123") {
-        const userData = { token: "auth_" + Date.now() };
-        localStorage.setItem("usuarioLogado", JSON.stringify(userData));
-        document.body.classList.add("fade-out");
-
-        setTimeout(() => {
-            window.location.href =
-                window.APP && typeof window.APP.dashboardUrl === "function"
-                    ? window.APP.dashboardUrl()
-                    : "/pages/Tools.html";
-        }, 500);
-    } else {
-        alert("Credenciais inválidas");
-    }
-}
-
-function navigate(page) {
-    document.body.classList.add("fade-out");
-    setTimeout(() => {
-        const path = `/pages/${page}.html`;
-        window.location.href =
-            window.APP && typeof window.APP.url === "function" ? window.APP.url(path) : path;
-    }, 450);
-}
-
 function logout() {
     localStorage.removeItem("usuarioLogado");
     document.body.classList.add("fade-out");

@@ -3,9 +3,6 @@
 // Nota: O arquivo database-manager.js deve ser carregado antes deste
 // Requer JScripts/core/app-config.js antes deste script para caminhos em subpastas.
 
-function appUrl(p) {
-    return window.APP && typeof window.APP.url === "function" ? window.APP.url(p) : p;
-}
 function dashboardUrl() {
     return window.APP && typeof window.APP.dashboardUrl === "function"
         ? window.APP.dashboardUrl()
