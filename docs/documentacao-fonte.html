@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Ferramentas Servinform — Documentação do Projeto</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #1d1d1f;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3 { letter-spacing: -0.01em; line-height: 1.2; }
+  h2 {
+    font-size: 19pt;
+    margin: 0 0 4mm;
+    padding-top: 2mm;
+    color: #1d1d1f;
+    page-break-after: avoid;
+  }
+  h2 .num { color: #0071e3; margin-right: 3mm; }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm; page-break-after: avoid; }
+  p { margin: 0 0 3mm; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  section { page-break-before: always; }
+  section.flow { page-break-before: auto; margin-top: 9mm; }
+  .lead { font-size: 11.5pt; color: #424245; }
+  .muted { color: #6e6e73; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f2f5; padding: 0.3mm 1.2mm; border-radius: 1mm; }
+
+  /* Capa */
+  .cover {
+    height: 297mm;
+    padding: 30mm 22mm 22mm;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    background:
+      radial-gradient(120mm 90mm at 85% 12%, rgba(48, 176, 199, 0.55), transparent 70%),
+      radial-gradient(140mm 110mm at 10% 95%, rgba(94, 92, 230, 0.55), transparent 70%),
+      linear-gradient(160deg, #0b1f3a 0%, #102a52 55%, #0c1a33 100%);
+  }
+  .cover .logo { width: 26mm; height: 26mm; border-radius: 7mm; background: #fff; padding: 1.5mm; box-shadow: 0 4mm 12mm rgba(0,0,0,.35); }
+  .cover .kicker { margin-top: 30mm; font-size: 11pt; letter-spacing: 0.18em; text-transform: uppercase; color: #8fd3ff; font-weight: 700; }
+  .cover h1 { font-size: 40pt; margin: 4mm 0 6mm; line-height: 1.05; }
+  .cover .sub { font-size: 14pt; color: #d6e4ff; max-width: 150mm; }
+  .cover .chips { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 12mm; }
+  .cover .chip { padding: 1.8mm 4mm; border-radius: 10mm; background: rgba(255,255,255,.12); border: 0.3mm solid rgba(255,255,255,.25); font-size: 9.5pt; }
+  .cover .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 9.5pt; color: #b8c7e6; border-top: 0.3mm solid rgba(255,255,255,.2); padding-top: 5mm; }
+
+  /* Índice */
+  .toc { list-style: none; padding: 0; margin: 6mm 0 0; counter-reset: t; }
+  .toc li { display: flex; gap: 4mm; padding: 2.6mm 0; border-bottom: 0.25mm solid #e5e5ea; font-size: 11.5pt; }
+  .toc li span { color: #0071e3; font-weight: 700; width: 8mm; }
+
+  /* Caixas */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 4mm 0; }
+  .card { border: 0.3mm solid #e5e5ea; border-radius: 3.5mm; padding: 4mm 4.5mm; background: #fafafc; page-break-inside: avoid; }
+  .card h4 { margin: 0 0 1.5mm; font-size: 11pt; }
+  .card p { margin: 0; font-size: 9.8pt; color: #424245; }
+  .callout { border-left: 1.2mm solid #0071e3; background: #f0f6ff; padding: 3.5mm 5mm; border-radius: 0 3mm 3mm 0; margin: 4mm 0; page-break-inside: avoid; }
+  .callout.warn { border-color: #ff9f0a; background: #fff6e8; }
+  .callout.bad { border-color: #ff3b30; background: #fff1f0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0; }
+  .stat { border-radius: 3.5mm; padding: 4mm; background: #f5f5f7; text-align: center; }
+  .stat b { display: block; font-size: 20pt; color: #0071e3; line-height: 1.1; }
+  .stat span { font-size: 8.8pt; color: #6e6e73; }
+
+  /* Tabelas */
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.6pt; page-break-inside: auto; }
+  th { text-align: left; background: #1d1d1f; color: #fff; font-weight: 600; padding: 2.4mm 3mm; }
+  td { padding: 2.4mm 3mm; border-bottom: 0.25mm solid #e5e5ea; vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  tr:nth-child(even) td { background: #fafafc; }
+  .dot { display: inline-block; width: 3mm; height: 3mm; border-radius: 1mm; margin-right: 2mm; vertical-align: -0.3mm; }
+
+  /* Linha do tempo */
+  .timeline { position: relative; margin: 4mm 0 0 3mm; padding-left: 7mm; border-left: 0.6mm solid #d2d2d7; }
+  .tl { position: relative; margin-bottom: 5mm; page-break-inside: avoid; }
+  .tl::before { content: ""; position: absolute; left: -9.3mm; top: 1.2mm; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: #0071e3; box-shadow: 0 0 0 1mm #fff; }
+  .tl.big::before { background: #ff375f; }
+  .tl .when { font-size: 9pt; font-weight: 700; color: #0071e3; text-transform: uppercase; letter-spacing: 0.06em; }
+  .tl.big .when { color: #ff375f; }
+  .tl h4 { margin: 0.5mm 0 1mm; font-size: 11.2pt; }
+  .tl p, .tl ul { font-size: 9.8pt; color: #424245; margin-bottom: 0; }
+
+  pre.tree { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.8pt; line-height: 1.5; background: #f5f5f7; border-radius: 3mm; padding: 4mm 5mm; margin: 3mm 0 5mm; white-space: pre; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<div class="cover">
+  <img class="logo" src="../images/Logo-Lateral.png" alt="">
+  <div class="kicker">Documentação do projeto</div>
+  <h1>Ferramentas<br>Servinform</h1>
+  <div class="sub">Portal web interno que junta, num só sítio, as ferramentas do dia a dia da equipa de faturação: códigos QR fiscais, PDFs, IVA, distribuição de custos e muito mais.</div>
+  <div class="chips">
+    <span class="chip">ferramentasservinform.pt</span>
+    <span class="chip">HTML · CSS · JavaScript</span>
+    <span class="chip">GitHub Pages</span>
+    <span class="chip">Julho 2024 → Dezembro 2026</span>
+  </div>
+  <div class="foot">
+    <span>Repositório: JoseSoares01/TOOLS · Autor: José Soares</span>
+    <span>Versão do documento: dezembro de 2026</span>
+  </div>
+</div>
+
+<!-- ===================== ÍNDICE ===================== -->
+<section>
+  <h2>Índice</h2>
+  <ol class="toc">
+    <li><span>1</span>Resumo do projeto</li>
+    <li><span>2</span>O problema real</li>
+    <li><span>3</span>A solução</li>
+    <li><span>4</span>As ferramentas, uma a uma</li>
+    <li><span>5</span>Como tudo começou e como foi melhorado</li>
+    <li><span>6</span>Stack técnica</li>
+    <li><span>7</span>Arquitetura e organização dos ficheiros</li>
+    <li><span>8</span>Design: o sistema “Glass UI”</li>
+    <li><span>9</span>Como publicar uma alteração</li>
+    <li><span>10</span>Privacidade e boas práticas</li>
+    <li><span>11</span>Complemento: extensão para o Chrome</li>
+    <li><span>12</span>Próximos passos</li>
+  </ol>
+
+  <div class="stats" style="margin-top:14mm">
+    <div class="stat"><b>9</b><span>ferramentas no portal</span></div>
+    <div class="stat"><b>818</b><span>alterações guardadas (commits)</span></div>
+    <div class="stat"><b>2,5</b><span>anos de evolução</span></div>
+    <div class="stat"><b>0</b><span>servidores a manter</span></div>
+  </div>
+</section>
+
+<!-- ===================== 1. RESUMO ===================== -->
+<section>
+  <h2><span class="num">1</span>Resumo do projeto</h2>
+  <p class="lead">O <b>Ferramentas Servinform</b> é um portal web interno, publicado em <b>ferramentasservinform.pt</b>, que reúne as pequenas ferramentas de que a equipa precisa todos os dias para tratar faturas e documentos do projeto Trivalor.</p>
+  <p>Em vez de cada tarefa depender de folhas de Excel soltas, programas instalados no computador, sites externos ou contas feitas à mão, a equipa abre <b>uma única página</b>, escolhe a ferramenta e faz o trabalho em segundos, no navegador, sem instalar nada.</p>
+
+  <h3>Objetivo</h3>
+  <ul>
+    <li><b>Poupar tempo</b> em tarefas repetitivas (gerar QR fiscais, juntar PDFs, calcular IVA, ajustar percentagens no SAP).</li>
+    <li><b>Reduzir erros</b> humanos: os cálculos e validações são feitos pela ferramenta, sempre da mesma forma.</li>
+    <li><b>Padronizar</b> o trabalho entre colegas: todos usam o mesmo procedimento e os mesmos dados.</li>
+    <li><b>Manter a informação privada</b>: os ficheiros (PDFs, imagens, Excel) são tratados no próprio computador do utilizador e não são enviados para servidores externos.</li>
+    <li><b>Custo zero de infraestrutura</b>: o site é estático e alojado gratuitamente no GitHub Pages.</li>
+  </ul>
+
+  <h3>Para quem</h3>
+  <p>Para a equipa interna de faturação/Mailroom da Servinform que trabalha no projeto Trivalor: receção e codificação de faturas, emissão de códigos QR fiscais, conferência de IVA e distribuição de custos no SAP.</p>
+
+  <div class="callout">
+    <b>Em poucas palavras:</b> é uma “caixa de ferramentas” online, feita à medida do trabalho da equipa, que cresceu de uma única página de QR codes (julho de 2024) para um portal com 9 ferramentas, login, design moderno e atualizações contínuas.
+  </div>
+</section>
+
+<!-- ===================== 2. PROBLEMA ===================== -->
+<section>
+  <h2><span class="num">2</span>O problema real</h2>
+  <p class="lead">O trabalho diário de faturação tem muitas tarefas pequenas, repetitivas e fáceis de errar. Cada uma, sozinha, parece simples — mas somadas, todos os dias, custam horas e geram erros.</p>
+
+  <div class="cards">
+    <div class="card"><h4>QR codes fiscais à mão</h4><p>Cada documento precisa de um código QR com campos fiscais exatos (NIFs, tipo de documento, espaço fiscal, bases e IVA por taxa). Montar a “string” à mão é lento e um campo errado invalida o QR.</p></div>
+    <div class="card"><h4>PDFs espalhados</h4><p>Juntar faturas e anexos num só PDF, ou separar páginas, obrigava a usar sites externos — com risco de enviar documentos da empresa para servidores desconhecidos.</p></div>
+    <div class="card"><h4>Imagens que deviam ser PDF</h4><p>Fotografias e digitalizações de documentos tinham de ser convertidas em PDF, na ordem certa, para serem arquivadas ou enviadas.</p></div>
+    <div class="card"><h4>Contas de IVA</h4><p>Separar valor sem IVA, IVA e total, com várias linhas e taxas, feito em calculadora ou Excel, com arredondamentos que nem sempre batiam certo.</p></div>
+    <div class="card"><h4>Percentagens no SAP</h4><p>Ao distribuir uma fatura por vários centros de custo, as percentagens arredondadas faziam o total com IVA não bater com a fatura por alguns cêntimos — e acertar à mão era tentativa e erro.</p></div>
+    <div class="card"><h4>Informação dispersa</h4><p>Contactos de pedidos por empresa, regiões (Norte/Sul/Ilhas) de cada localidade e o procedimento de tratamento de faturas estavam em sítios diferentes ou só “na cabeça” de quem sabia.</p></div>
+  </div>
+
+  <div class="callout warn">
+    <b>Consequência:</b> tempo perdido, retrabalho, erros de cêntimos difíceis de encontrar, dependência de pessoas específicas e documentos da empresa a passar por sites de terceiros.
+  </div>
+</section>
+
+<!-- ===================== 3. SOLUÇÃO ===================== -->
+<section>
+  <h2><span class="num">3</span>A solução</h2>
+  <p class="lead">Um <b>portal web próprio</b>, simples de abrir e de usar, em que cada problema tem a sua ferramenta dedicada.</p>
+
+  <h3>Princípios que guiaram a solução</h3>
+  <ul>
+    <li><b>Tudo no navegador.</b> As ferramentas são páginas web com JavaScript. Os ficheiros que o utilizador escolhe (PDFs, imagens, Excel, XML) são lidos e processados no próprio computador — <b>não são enviados para nenhum servidor</b>.</li>
+    <li><b>Sem instalação e sem servidor.</b> É um site estático: basta um navegador. Não há base de dados nem servidor a manter, o que torna o projeto barato e robusto.</li>
+    <li><b>Uma porta de entrada.</b> Página de login, uma <b>Home</b> com todas as ferramentas, pesquisa e filtros, e um <b>menu lateral</b> presente em todas as páginas para saltar de ferramenta em ferramenta.</li>
+    <li><b>Feito à medida.</b> Cada ferramenta conhece as regras do trabalho real (tipos de documento FT/NC/RG/PF/OR/RV, espaços fiscais PT/Açores/Madeira/UE, taxas 0/6/13/23 %, fornecedores estrangeiros, etc.).</li>
+    <li><b>Evolução contínua.</b> Cada melhoria é guardada no Git; o site é atualizado automaticamente quando a alteração entra no ramo principal.</li>
+  </ul>
+
+  <h3>O que o utilizador vê</h3>
+  <ol>
+    <li><b>Login</b> (página inicial do domínio).</li>
+    <li><b>Home</b>: saudação, “Continuar” (últimas ferramentas abertas), pesquisa, filtros por categoria (Fiscal, Documentos, Utilitários), cartões das ferramentas, “Últimas atualizações” do portal e uma secção de <b>Notícias</b> (Mundo, Brasil, Europa).</li>
+    <li><b>Ferramenta</b>: cada uma com o seu ecrã, cor própria e o menu lateral para mudar de ferramenta.</li>
+  </ol>
+</section>
+
+<!-- ===================== 4. FERRAMENTAS ===================== -->
+<section>
+  <h2><span class="num">4</span>As ferramentas, uma a uma</h2>
+  <p>Cada ferramenta tem uma cor própria, usada no ícone, no menu lateral, no ícone do separador do navegador e nos destaques do ecrã, para ser reconhecida de relance.</p>
+  <table>
+    <tr><th style="width:27%">Ferramenta</th><th>Para que serve</th><th style="width:24%">Como funciona</th></tr>
+    <tr><td><span class="dot" style="background:#0a84a8"></span><b>Gerador QR Trivalor</b><br><span class="muted">pages/Trivalor.html</span></td><td>Gera o código QR fiscal de um documento a partir dos campos (NIFs, tipo, espaço fiscal, país, data, nº, bases e IVA por taxa, imposto de selo). Mostra um resumo fiscal, avisa o que falta, permite descarregar/copiar o QR e reutilizar dados. Inclui pesquisa de país (UE ou não), lista de fornecedores estrangeiros e calculadora de IVA.</td><td>Biblioteca <code>qrcode</code>; lista de fornecedores lida de um XML (SpreadsheetML) em <code>data/</code>.</td></tr>
+    <tr><td><span class="dot" style="background:#e0312b"></span><b>Editar PDFs</b><br><span class="muted">pages/SplitPDF.html</span></td><td>Juntar vários PDFs num só, separar páginas e reorganizar, com pré-visualização das páginas.</td><td><code>pdf-lib</code> (criar/editar) e <code>pdf.js</code> (pré-visualizar), tudo local.</td></tr>
+    <tr><td><span class="dot" style="background:#e07000"></span><b>Conversor de Imagens</b><br><span class="muted">pages/Convert.html</span></td><td>Converte várias imagens num PDF, com miniaturas e controlo da ordem.</td><td><code>pdf-lib</code>, local.</td></tr>
+    <tr><td><span class="dot" style="background:#5e5ce6"></span><b>Calculadora IVA</b><br><span class="muted">pages/ServinformSite.html</span></td><td>Calcula valor sem IVA, IVA e total para várias linhas e taxas; os resultados ficam a verde depois do cálculo.</td><td>JavaScript puro.</td></tr>
+    <tr><td><span class="dot" style="background:#107c41"></span><b>Distribuição de Custos</b><br><span class="muted">pages/winzinkemails.html</span></td><td>Edita e exporta ficheiros de distribuição de custos em Excel.</td><td>SheetJS (<code>xlsx</code>), local.</td></tr>
+    <tr><td><span class="dot" style="background:#ff375f"></span><b>Encontrar Cidades</b><br><span class="muted">pages/buscarcidades.html</span></td><td>Diz rapidamente se uma localidade/freguesia/código postal pertence ao Norte, Sul ou Ilhas.</td><td>Dados e pesquisa em JavaScript.</td></tr>
+    <tr><td><span class="dot" style="background:#0071e3"></span><b>Pedidos</b><br><span class="muted">pages/Pedidos.html</span></td><td>Contactos de pedido por empresa e região, com botão para copiar e-mails.</td><td>JavaScript puro.</td></tr>
+    <tr><td><span class="dot" style="background:#8e44ad"></span><b>Manuais</b><br><span class="muted">pages/Manuais.html</span></td><td>Mapa mental interativo do fluxo de gestão de faturas (receção, envio, codificação, PapelZero, campos de validação).</td><td>Mapa desenhado em JavaScript + SVG.</td></tr>
+    <tr><td><span class="dot" style="background:#0a8a6a"></span><b>SAP Ajustador</b><br><span class="muted">pages/SAPAjustador.html</span></td><td>Lê a distribuição exportada do SAP (Excel, CSV ou XML) e encontra o <b>mínimo de alterações</b> às percentagens para que o total sem IVA e com IVA batam certo com a fatura. Trata estornos (linhas negativas).</td><td>Algoritmo próprio em <code>sap-ajustador-solver.js</code>; SheetJS.</td></tr>
+  </table>
+</section>
+
+<!-- ===================== 5. HISTÓRIA ===================== -->
+<section>
+  <h2><span class="num">5</span>Como tudo começou e como foi melhorado</h2>
+  <p class="lead">O projeto nasceu de uma necessidade concreta — gerar códigos QR de faturas — e foi crescendo, ferramenta a ferramenta, sempre a partir de problemas reais do dia a dia.</p>
+
+  <div class="timeline">
+    <div class="tl big">
+      <div class="when">Julho 2024 · o início</div>
+      <h4>Uma página para gerar QR codes</h4>
+      <p>Primeiro commit a 22/07/2024: <code>QR_BCP</code> e <code>QR_Code_Trivalor.html</code>. No mesmo mês surge uma página principal, o domínio próprio (<code>CNAME</code>) e a primeira versão de “Mesclar/Separar PDF”. Foi o mês mais intenso: 194 alterações.</p>
+    </div>
+    <div class="tl">
+      <div class="when">Agosto – Outubro 2024</div>
+      <h4>Mais ferramentas e primeiro login</h4>
+      <p>Botão “voltar ao início”, novas imagens, melhorias de layout, redesenho do gerador de QR com tema escuro, pré-visualização de PDFs e a primeira página de login. Outubro teve 217 alterações.</p>
+    </div>
+    <div class="tl">
+      <div class="when">Novembro 2024 – Abril 2025</div>
+      <h4>Afinar o que existe</h4>
+      <p>Novos logos, favicon em todas as páginas, novos tipos de documento (EU = Europa, RG = fatura-recibo), calculadora de IVA e calendário nos geradores, empresas pré-definidas.</p>
+    </div>
+    <div class="tl">
+      <div class="when">Junho – Outubro 2025</div>
+      <h4>Menu lateral e base de utilizadores</h4>
+      <p>Calculadora de gastos, <b>menu de navegação lateral</b> com ícones, novo login de utilizadores, tipo de documento RV, preenchimento automático de NIFs (ex.: Avigilon) e uniformização do layout.</p>
+    </div>
+    <div class="tl">
+      <div class="when">Novembro 2025 – Fevereiro 2026</div>
+      <h4>Distribuição de Custos e novo Trivalor</h4>
+      <p>Mensagem de confirmação ao criar o QR, mais empresas, botão de empresas estrangeiras, nova ferramenta de <b>Distribuição de Custos</b> (Winzink) e novo layout do Gerador QR Trivalor.</p>
+    </div>
+    <div class="tl">
+      <div class="when">Março – Junho 2026</div>
+      <h4>Portal mais completo</h4>
+      <p>Login aplicado a todo o site, temperatura em tempo real (Open-Meteo), pesquisa no menu lateral, <b>fornecedores estrangeiros</b> lidos de XML, globo 3D na pesquisa de cidades, “design system”, quadro de novidades, efeito vidro, pesquisa Norte/Sul por código postal e ilhas, resumo fiscal no QR, nova página <b>Pedidos</b> e os <b>Manuais</b> do fluxo de faturas.</p>
+    </div>
+    <div class="tl">
+      <div class="when">Setembro – Novembro 2026</div>
+      <h4>Qualidade e o SAP Ajustador</h4>
+      <p>Interface “premium” do Gerador QR com validação, reutilizar dados, novos fornecedores (EVOCA, MADRID FAS), correção de páginas em branco ao juntar PDFs, transições suaves no menu, nova Home em formato portal e o <b>SAP Ajustador</b> (v1.2).</p>
+    </div>
+    <div class="tl big">
+      <div class="when">Dezembro 2026 · grande renovação</div>
+      <h4>Design unificado e Home tipo app</h4>
+      <ul>
+        <li>SAP Ajustador: correção de diferenças de IVA complexas e tratamento de estornos (linhas negativas).</li>
+        <li><b>Glass UI</b> em todas as ferramentas: um só estilo (vidro, estilo Apple), com uma cor por ferramenta.</li>
+        <li><b>Nova Home tipo app web</b>: saudação, “Continuar”, pesquisa, filtros com pílula animada, cartões com movimento, transição na cor da ferramenta.</li>
+        <li>Ícones coloridos por ferramenta no menu, nos cartões e no separador do navegador.</li>
+        <li>Secção de <b>Notícias</b> (Mundo, Brasil, Europa) na Home.</li>
+        <li>Logo redondo da Servinform na barra superior e nos rodapés.</li>
+        <li>Gerador QR: tema claro/escuro, notificações e menu do utilizador a funcionar.</li>
+        <li><b>Limpeza</b>: 78 ficheiros sem uso apagados (~4,9 MB).</li>
+        <li><b>Privacidade</b>: informação operacional sensível dos Manuais passou a estar protegida.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table style="margin-top:6mm">
+    <tr><th>Ano</th><th>Alterações (commits)</th><th>Foco principal</th></tr>
+    <tr><td>2024</td><td>556</td><td>Criação: QR codes, PDFs, página principal, login</td></tr>
+    <tr><td>2025</td><td>109</td><td>Calculadoras, menu lateral, utilizadores, Distribuição de Custos</td></tr>
+    <tr><td>2026</td><td>153</td><td>Portal completo, SAP Ajustador, design unificado</td></tr>
+  </table>
+</section>
+
+<!-- ===================== 6. STACK ===================== -->
+<section>
+  <h2><span class="num">6</span>Stack técnica</h2>
+  <p class="lead">Tecnologias simples e estáveis: o site funciona em qualquer navegador moderno, sem passo de compilação.</p>
+  <table>
+    <tr><th style="width:26%">Camada</th><th>Tecnologia</th><th style="width:36%">Para quê</th></tr>
+    <tr><td><b>Estrutura</b></td><td>HTML5</td><td>Uma página por ferramenta.</td></tr>
+    <tr><td><b>Aparência</b></td><td>CSS3 (variáveis, grid, flexbox, <code>backdrop-filter</code>, animações)</td><td>Design “Glass UI” partilhado (<code>css/glass.css</code>) + um CSS por página.</td></tr>
+    <tr><td><b>Lógica</b></td><td>JavaScript puro (ES2020+), sem framework</td><td>Cálculos, validações, leitura de ficheiros, interação.</td></tr>
+    <tr><td><b>QR codes</b></td><td>qrcode 1.5.1 (jsDelivr)</td><td>Desenhar o QR fiscal.</td></tr>
+    <tr><td><b>PDF</b></td><td>pdf-lib 1.17.1 · pdf.js 2.6.347 (cdnjs)</td><td>Criar, juntar, separar e pré-visualizar PDFs.</td></tr>
+    <tr><td><b>Excel</b></td><td>SheetJS / xlsx 0.18–0.20</td><td>Ler e exportar folhas Excel (SAP Ajustador, Distribuição de Custos).</td></tr>
+    <tr><td><b>Ícones</b></td><td>SVG próprios (<code>pages/icons/</code>), Ionicons, Boxicons</td><td>Ícones das ferramentas e da interface.</td></tr>
+    <tr><td><b>Dados externos</b></td><td>Open-Meteo (meteorologia) · rss2json + RSS de BBC News Brasil, RTP, g1, Agência Brasil, Euronews</td><td>Temperatura e notícias na Home.</td></tr>
+        <tr><td><b>Armazenamento</b></td><td><code>localStorage</code> do navegador</td><td>Sessão, preferências, recentes, cache das notícias.</td></tr>
+    <tr><td><b>Alojamento</b></td><td>GitHub Pages + domínio <code>ferramentasservinform.pt</code></td><td>Publicação automática a cada alteração no ramo <code>main</code>.</td></tr>
+    <tr><td><b>Versões</b></td><td>Git + GitHub (Pull Requests)</td><td>Histórico completo e revisão de cada alteração.</td></tr>
+    <tr><td><b>Teste local</b></td><td><code>npm run dev</code> (serve) ou <code>python3 -m http.server</code></td><td>Ver o site no próprio computador antes de publicar.</td></tr>
+  </table>
+</section>
+
+<!-- ===================== 7. ARQUITETURA ===================== -->
+<section>
+  <h2><span class="num">7</span>Arquitetura e organização dos ficheiros</h2>
+  <p>É um <b>site estático</b>: o GitHub Pages entrega os ficheiros tal como estão e todo o trabalho acontece no navegador do utilizador.</p>
+<pre class="tree">TOOLS/
+├── index.html            Login (entrada do domínio)
+├── login.html            Redireciona para o login
+├── admin-panel.html      Painel administrativo
+├── CNAME                 Domínio ferramentasservinform.pt
+├── pages/                Uma página por ferramenta
+│   ├── Tools.html          Home (portal)
+│   ├── Trivalor.html       Gerador QR Trivalor
+│   ├── SplitPDF.html       Editar PDFs
+│   ├── Convert.html        Conversor de Imagens
+│   ├── ServinformSite.html Calculadora IVA
+│   ├── winzinkemails.html  Distribuição de Custos
+│   ├── buscarcidades.html  Encontrar Cidades
+│   ├── Pedidos.html · Manuais.html · SAPAjustador.html
+│   └── icons/              Ícones SVG coloridos (menu, cartões, favicon)
+├── css/                  glass.css (base) + um ficheiro por página
+├── JScripts/             Lógica de cada ferramenta
+│   ├── core/app-config.js  Endereços (local vs. produção)
+│   ├── SidebarMenu.js      Menu lateral comum
+│   ├── home-motion.js · home-news.js · tools-*.js  (Home)
+│   ├── Trivalor.Js · TrivalorForeignVendorXml.js · trivalor-topbar.js
+│   ├── sap-ajustador.js · sap-ajustador-solver.js
+│   └── …                   (PDF, conversor, IVA, cidades, pedidos, manuais)
+├── data/                 Novidades (newsletter.txt), fornecedores (XML),
+│                         exemplos do SAP Ajustador
+├── images/               Logótipo, fundos e imagens usadas
+└── config/ · docs/ · DEV/ · prod/   Notas e configuração de ambientes</pre>
+
+  <h3>Peças partilhadas por todas as páginas</h3>
+  <ul>
+    <li><b>Menu lateral</b> (<code>SidebarMenu.js</code> + <code>SidebarMenu.css</code>): ícones das ferramentas, página atual destacada, transição ao mudar de página, botão de terminar sessão.</li>
+    <li><b>Configuração</b> (<code>core/app-config.js</code>): constrói os endereços corretos em teste local e em produção.</li>
+    <li><b>Design</b> (<code>glass.css</code>): cores, sombras, raios e componentes comuns.</li>
+    <li><b>Sessão</b>: as ferramentas só abrem depois do login.</li>
+  </ul>
+</section>
+
+<!-- ===================== 8. DESIGN ===================== -->
+<section>
+  <h2><span class="num">8</span>Design: o sistema “Glass UI”</h2>
+  <p class="lead">Em dezembro de 2026 todas as páginas passaram a partilhar o mesmo estilo visual, inspirado nas interfaces da Apple: painéis translúcidos (“vidro”), fundos suaves, tipografia do sistema e movimento discreto.</p>
+  <ul>
+    <li><b>Uma base comum</b>: <code>css/glass.css</code> define “tokens” (variáveis) — cores de texto, vidro, sombras, raios, tipos de letra.</li>
+    <li><b>Uma cor por ferramenta</b>: cada página define a sua cor de destaque; botões, foco e detalhes adaptam-se automaticamente.</li>
+    <li><b>Movimento com propósito</b>: entradas suaves, pílulas que deslizam nos filtros, cartões que reagem ao rato, sempre curtos (&lt; 300 ms) e desligados para quem pede “reduzir movimento”.</li>
+    <li><b>Acessibilidade</b>: foco visível no teclado, rótulos para leitores de ecrã, contraste reforçado em avisos.</li>
+    <li><b>Responsivo</b>: os layouts adaptam-se a ecrãs de computador, tablet e telemóvel.</li>
+  </ul>
+  <table>
+    <tr><th>Ferramenta</th><th>Cor</th><th>Ferramenta</th><th>Cor</th></tr>
+    <tr><td>Gerador QR Trivalor</td><td><span class="dot" style="background:#0a84a8"></span>#0A84A8</td><td>Encontrar Cidades</td><td><span class="dot" style="background:#ff375f"></span>#FF375F</td></tr>
+    <tr><td>Editar PDFs</td><td><span class="dot" style="background:#e0312b"></span>#E0312B</td><td>Pedidos</td><td><span class="dot" style="background:#0071e3"></span>#0071E3</td></tr>
+    <tr><td>Conversor de Imagens</td><td><span class="dot" style="background:#e07000"></span>#E07000</td><td>Manuais</td><td><span class="dot" style="background:#8e44ad"></span>#8E44AD</td></tr>
+    <tr><td>Calculadora IVA</td><td><span class="dot" style="background:#5e5ce6"></span>#5E5CE6</td><td>SAP Ajustador</td><td><span class="dot" style="background:#0a8a6a"></span>#0A8A6A</td></tr>
+    <tr><td>Distribuição de Custos</td><td><span class="dot" style="background:#107c41"></span>#107C41</td><td>Home</td><td><span class="dot" style="background:#1d1d1f"></span>#1D1D1F</td></tr>
+  </table>
+</section>
+
+<!-- ===================== 9. PUBLICAR ===================== -->
+<section>
+  <h2><span class="num">9</span>Como publicar uma alteração</h2>
+  <p>O fluxo usado desde dezembro de 2026, simples e seguro:</p>
+  <ol>
+    <li><b>Criar um ramo</b> (branch) para a alteração, por exemplo <code>fix/…</code>, <code>feat/…</code> ou <code>design/…</code>.</li>
+    <li><b>Fazer e testar localmente</b>: <code>npm run dev</code> ou <code>python3 -m http.server 5173</code> e abrir <code>http://localhost:5173</code>.</li>
+    <li><b>Guardar (commit)</b> com uma mensagem clara em português.</li>
+    <li><b>Abrir um Pull Request</b> no GitHub com a descrição do que muda.</li>
+    <li><b>Juntar ao <code>main</code></b>: o GitHub Pages publica sozinho em 1–2 minutos.</li>
+    <li><b>Confirmar no site</b> e, no navegador, forçar atualização com <b>Cmd/Ctrl + Shift + R</b> (os estilos ficam em cache cerca de 10 minutos).</li>
+  </ol>
+  <div class="callout">
+    <b>Dica:</b> as novidades que aparecem em “Últimas atualizações” na Home vêm de <code>data/newsletter.txt</code> e de <code>JScripts/changelog-data.js</code>. Ao lançar uma melhoria, basta acrescentar lá uma entrada.
+  </div>
+</section>
+
+<section>
+    <h2><span class="num">10</span>Privacidade e boas práticas</h2>
+    <p class="lead">O portal foi pensado para tratar documentos da empresa com cuidado.</p>
+    <ul>
+      <li>Os documentos tratados (PDFs, imagens, Excel, XML) <b>são processados no próprio computador</b> do utilizador e não são enviados para servidores externos.</li>
+      <li>O acesso ao portal é feito através de <b>login</b>.</li>
+      <li>Informação operacional sensível <b>não é guardada em texto visível</b>: quando é necessária, fica protegida e só é acessível a quem tem autorização.</li>
+      <li>Cada alteração passa por um <b>Pull Request</b> e fica registada no histórico, o que permite rever e reverter mudanças.</li>
+      <li>Código e ficheiros que deixaram de ser usados são <b>removidos</b> regularmente.</li>
+    </ul>
+    <div class="callout">
+      <b>Regra para quem mantém o projeto:</b> nunca escrever senhas, chaves ou dados pessoais no código, nos documentos ou nas mensagens de commit. Questões de segurança tratam-se com o responsável do projeto, fora do repositório.
+    </div>
+</section>
+
+<!-- ===================== 11 & 12 ===================== -->
+<section>
+  <h2><span class="num">11</span>Complemento: extensão para o Chrome</h2>
+  <p>Foi criada uma pequena extensão do Chrome, <b>“Ferramentas Servinform”</b>, guardada fora deste repositório, que coloca um botão discreto e transparente no lado direito de qualquer página. Ao passar o rato, abre a barra com os ícones das ferramentas; ao clicar, abre a ferramenta (ou salta para a aba onde já está aberta). Inclui também um menu no ícone da extensão e o atalho <b>Alt + Shift + F</b>.</p>
+
+  <section class="flow">
+    <h2><span class="num">12</span>Próximos passos</h2>
+    <table>
+      <tr><th style="width:8%">#</th><th>Ação</th><th style="width:26%">Porquê</th></tr>
+      <tr><td>1</td><td>Rever o menu lateral em telemóveis</td><td>Melhor uso em ecrã pequeno</td></tr>
+      <tr><td>2</td><td>Estender o tema claro/escuro às restantes ferramentas</td><td>Experiência consistente</td></tr>
+      <tr><td>3</td><td>Atualizar o README e as notas antigas (DEV, prod, LOGIN, SIDEBAR)</td><td>Documentação em dia</td></tr>
+      <tr><td>4</td><td>Manter as “Últimas atualizações” sempre que sai uma melhoria</td><td>Equipa sempre informada</td></tr>
+    </table>
+    <p class="muted" style="margin-top:10mm">Documento gerado a partir do histórico do repositório JoseSoares01/TOOLS (818 commits, julho de 2024 a dezembro de 2026) e do código atual. Para gerar uma nova versão, basta atualizar o texto e voltar a exportar para PDF.</p>
+  </section>
+</section>
+
+</body>
+</html>
