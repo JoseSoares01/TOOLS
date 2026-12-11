@@ -382,9 +382,27 @@ footer {
     z-index: 10;
 }
 
+.image-svf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
 .image-svf img {
-    height: 55px;
-    bottom: 10px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.image-svf span {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
 }
 
 .image-svf p {
