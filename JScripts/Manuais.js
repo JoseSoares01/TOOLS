@@ -30,7 +30,7 @@
                         children: [
                             { id: "mb1", label: "Endereço: https://webmail.trivalor.pt", copy: "https://webmail.trivalor.pt", link: "https://webmail.trivalor.pt" },
                             { id: "mb2", label: "Utilizador: factfornpzero@trivalor.pt", copy: "factfornpzero@trivalor.pt" },
-                            { id: "mb3", label: "Palavra-passe: Triv@PapelZer0", copy: "Triv@PapelZer0" },
+                            { id: "mb3", label: "Palavra-passe: protegida", secret: { salt: "rpPo9YKqol/m7Dg+OnBtZw==", iv: "r3yUAN9fbV7GAOfD", data: "BRA1oRK9LYROq1OYkrIJ5P9c4syQ+KdjAwqGf2rN", iter: 600000 } },
                         ],
                     },
                     {
@@ -240,6 +240,93 @@
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
     }
 
+    function lockIconSvg() {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+    }
+
+    /* ---------- Palavras-passe protegidas ----------
+       O valor está cifrado (AES-GCM) com uma chave tirada da senha de acesso
+       (PBKDF2, 600 000 voltas). Sem a senha certa não há forma de o ler. */
+    const secretsById = {};
+    (function collect(n) { if (n.secret) secretsById[n.id] = n.secret; (n.children || []).forEach(collect); })(FLOW_TREE);
+    let unlockedKeyPass = null; // fica só em memória até fechar a página
+
+    function b64(s) { return Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0)); }
+
+    async function decryptSecret(sec, pass) {
+        const enc = new TextEncoder();
+        const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt: b64(sec.salt), iterations: sec.iter, hash: "SHA-256" },
+            base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+        );
+        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(sec.iv) }, key, b64(sec.data));
+        return new TextDecoder().decode(plain);
+    }
+
+    function askPassword() {
+        return new Promise((resolve) => {
+            const wrap = document.createElement("div");
+            wrap.className = "mm-lock";
+            wrap.innerHTML = `
+                <form class="mm-lock__card" role="dialog" aria-modal="true" aria-labelledby="mmLockTitle">
+                    <div class="mm-lock__icon" aria-hidden="true">${lockIconSvg()}</div>
+                    <h2 id="mmLockTitle">Palavra-passe protegida</h2>
+                    <p>Introduza a senha de acesso para copiar.</p>
+                    <input type="password" class="mm-lock__input" autocomplete="current-password" aria-label="Senha de acesso" required>
+                    <span class="mm-lock__error" role="alert"></span>
+                    <div class="mm-lock__actions">
+                        <button type="button" class="mm-lock__cancel">Cancelar</button>
+                        <button type="submit" class="mm-lock__ok">Desbloquear</button>
+                    </div>
+                </form>`;
+            document.body.appendChild(wrap);
+            const form = wrap.querySelector("form");
+            const input = wrap.querySelector("input");
+            const err = wrap.querySelector(".mm-lock__error");
+            const ok = wrap.querySelector(".mm-lock__ok");
+            requestAnimationFrame(() => { wrap.classList.add("is-open"); input.focus(); });
+            const close = (val) => { wrap.remove(); document.removeEventListener("keydown", onKey); resolve(val); };
+            const onKey = (e) => { if (e.key === "Escape") close(null); };
+            document.addEventListener("keydown", onKey);
+            wrap.querySelector(".mm-lock__cancel").addEventListener("click", () => close(null));
+            wrap.addEventListener("mousedown", (e) => { if (e.target === wrap) close(null); });
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                ok.disabled = true;
+                ok.textContent = "A verificar…";
+                err.textContent = "";
+                const pass = input.value;
+                try {
+                    const value = await decryptSecret(form._secret, pass);
+                    unlockedKeyPass = pass;
+                    close(value);
+                } catch (_) {
+                    err.textContent = "Senha errada. Tente outra vez.";
+                    form.classList.remove("is-shake"); void form.offsetWidth; form.classList.add("is-shake");
+                    input.select();
+                    ok.disabled = false;
+                    ok.textContent = "Desbloquear";
+                }
+            });
+            form._secret = askPassword.current;
+        });
+    }
+
+    async function unlockAndCopy(id) {
+        const sec = secretsById[id];
+        if (!sec) return;
+        let value = null;
+        if (unlockedKeyPass) {
+            try { value = await decryptSecret(sec, unlockedKeyPass); } catch (_) { unlockedKeyPass = null; }
+        }
+        if (value == null) {
+            askPassword.current = sec;
+            value = await askPassword();
+        }
+        if (value != null) copyText(value);
+    }
+
     function linkIconSvg() {
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l1.41-1.41a5 5 0 00-7.07-7.07L10 5"/><path d="M14 11a5 5 0 00-7.07 0L5.52 12.41a5 5 0 007.07 7.07L14 19"/></svg>`;
     }
@@ -252,6 +339,9 @@
             : "";
 
         const actions = [];
+        if (node.secret) {
+            actions.push(`<button type="button" class="mm-copy-btn mm-secret-btn" data-secret="${escapeHtml(node.id)}" title="Desbloquear e copiar" aria-label="Desbloquear e copiar palavra-passe">${lockIconSvg()}</button>`);
+        }
         if (node.copy) {
             actions.push(`<button type="button" class="mm-copy-btn" data-copy="${escapeHtml(node.copy)}" title="Copiar" aria-label="Copiar">${copyIconSvg()}</button>`);
         }
@@ -486,6 +576,13 @@
             if (toggle) {
                 e.preventDefault();
                 toggleNode(toggle.dataset.toggle);
+                return;
+            }
+
+            const secretBtn = e.target.closest("[data-secret]");
+            if (secretBtn) {
+                e.preventDefault();
+                unlockAndCopy(secretBtn.dataset.secret);
                 return;
             }
 
