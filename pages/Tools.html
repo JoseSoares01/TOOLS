@@ -275,6 +275,26 @@
                         <div class="tools-nl__track portal-updates-track" data-tools-nl-track></div>
                     </div>
                 </div>
+
+                <section class="home-news" aria-labelledby="homeNewsTitle">
+                    <header class="home-news__head">
+                        <h2 class="home-news__title" id="homeNewsTitle">Notícias</h2>
+                        <button type="button" class="home-news__refresh" id="homeNewsRefresh" title="Atualizar notícias" aria-label="Atualizar notícias">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+                        </button>
+                    </header>
+                    <div class="home-news__tabs" role="tablist" aria-label="Região das notícias">
+                        <span class="home-news__pill" aria-hidden="true"></span>
+                        <button type="button" role="tab" class="home-news__tab" data-region="mundo" aria-selected="true">Mundo</button>
+                        <button type="button" role="tab" class="home-news__tab" data-region="brasil" aria-selected="false">Brasil</button>
+                        <button type="button" role="tab" class="home-news__tab" data-region="europa" aria-selected="false">Europa</button>
+                    </div>
+                    <div class="home-news__list" id="homeNewsList" role="tabpanel" aria-live="polite" aria-busy="true"></div>
+                    <button type="button" class="home-news__more" id="homeNewsMore" hidden>
+                        <span>Mais notícias</span>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                </section>
             </aside>
         </div>
 
@@ -296,5 +316,6 @@
     <script src="/JScripts/script-tools.js"></script>
     <script src="/JScripts/tools-home.js"></script>
     <script src="/JScripts/home-motion.js"></script>
+    <script src="/JScripts/home-news.js"></script>
 </body>
 </html>
