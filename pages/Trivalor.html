@@ -10,6 +10,10 @@
     <link rel="stylesheet" href="/css/SidebarMenu.css">
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
     <script>
+        // Tema escuro escolhido antes: aplica já, para não piscar em claro
+        if (localStorage.getItem('tvTheme') === 'dark') document.documentElement.classList.add('tv-dark');
+    </script>
+    <script>
         const usuarioLogado = localStorage.getItem('usuarioLogado');
         if (!usuarioLogado) {
             alert('Você precisa fazer login para acessar esta página.');
@@ -59,25 +63,56 @@
                 </div>
 
                 <div class="tv-topbar__actions">
-                    <button type="button" class="tv-icon-btn" aria-label="Tema" title="Tema">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <button type="button" class="tv-icon-btn tv-theme-btn" id="tvThemeBtn" aria-label="Mudar para tema escuro" title="Tema escuro" aria-pressed="false">
+                        <svg class="tv-theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <circle cx="12" cy="12" r="4"/>
                             <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/>
                         </svg>
+                        <svg class="tv-theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+                        </svg>
                     </button>
-                    <button type="button" class="tv-icon-btn tv-icon-btn--bell" aria-label="Notificações" title="Notificações">
+                    <div class="tv-pop-wrap">
+                    <button type="button" class="tv-icon-btn tv-icon-btn--bell" id="tvBellBtn" aria-label="Notificações" title="Notificações" aria-haspopup="true" aria-expanded="false" aria-controls="tvBellPanel">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7" stroke-linecap="round"/>
                             <path d="M10 19a2 2 0 0 0 4 0" stroke-linecap="round"/>
                         </svg>
-                        <span class="tv-badge-dot" aria-hidden="true">8</span>
+                        <span class="tv-badge-dot" id="tvBellBadge" aria-hidden="true" hidden></span>
                     </button>
-                    <button type="button" class="tv-avatar" aria-label="Utilizador" title="Utilizador">
-                        <span>JS</span>
+                    <div class="tv-pop" id="tvBellPanel" role="dialog" aria-label="Notificações" hidden>
+                        <div class="tv-pop__head">
+                            <strong>Novidades</strong>
+                            <span class="tv-pop__sub">Últimas atualizações do portal</span>
+                        </div>
+                        <div class="tv-pop__list" id="tvBellList"></div>
+                    </div>
+                    </div>
+                    <div class="tv-pop-wrap">
+                    <button type="button" class="tv-avatar" id="tvUserBtn" aria-label="Menu do utilizador" title="Utilizador" aria-haspopup="true" aria-expanded="false" aria-controls="tvUserPanel">
+                        <span id="tvUserInitials">?</span>
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
+                    <div class="tv-pop tv-pop--user" id="tvUserPanel" role="menu" aria-label="Utilizador" hidden>
+                        <div class="tv-pop__user">
+                            <span class="tv-pop__avatar" id="tvUserAvatarBig">?</span>
+                            <span class="tv-pop__who">
+                                <strong id="tvUserName">Utilizador</strong>
+                                <span id="tvUserEmail"></span>
+                            </span>
+                        </div>
+                        <a class="tv-pop__item" role="menuitem" href="/pages/Tools.html">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+                            Ir para a Home
+                        </a>
+                        <button type="button" class="tv-pop__item tv-pop__item--danger" role="menuitem" id="tvLogoutBtn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                            Terminar sessão
+                        </button>
+                    </div>
+                    </div>
                 </div>
             </header>
 
@@ -473,6 +508,8 @@
 
     <script src="/JScripts/core/app-config.js"></script>
     <script src="/JScripts/SidebarMenu.js"></script>
+    <script src="/JScripts/changelog-data.js"></script>
+    <script src="/JScripts/trivalor-topbar.js"></script>
     <script src="/JScripts/Trivalor.Js?v=20260929c"></script>
     <script src="/JScripts/TrivalorForeignVendorXml.js?v=20260929d"></script>
 </body>
