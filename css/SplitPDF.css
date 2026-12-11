@@ -644,10 +644,24 @@ body.pdf-page {
 /* ---------- Rodapé ---------- */
 .footer { padding: 8px 0 4px; text-align: center; }
 
-.footer img {
-    height: 34px;
-    opacity: 0.35;
-    filter: brightness(0); /* logótipo branco → cinzento escuro no fundo claro */
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--g-ink-3);
+}
+
+.footer-brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* ---------- Animações ---------- */

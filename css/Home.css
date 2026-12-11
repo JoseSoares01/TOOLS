@@ -178,12 +178,9 @@ body.home-app .top-blur-overlay { display: none !important; }
     width: 30px;
     height: 30px;
     border-radius: 9px;
-    background:
-        url("/images/imagen.png") 0 50% / auto 100% no-repeat,
-        #1d1d1f;
-    background-size: 90px auto;
-    background-position: 1px 50%;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background: #fff url("/images/Logo-Lateral.png") center / cover no-repeat;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
 .portal-brand-copy { display: flex; flex-direction: column; line-height: 1.1; }
@@ -905,7 +902,15 @@ body.home-app .top-blur-overlay { display: none !important; }
     gap: 14px;
 }
 
-.footer-logo { height: 28px; opacity: 0.35; filter: brightness(0); }
+.footer-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
 .footer-info { display: flex; flex-direction: column; line-height: 1.3; }
 .footer-info p { font-size: 12px; font-weight: 600; color: var(--g-ink-3); }
 .footer-tag { font-size: 11px; color: var(--g-ink-4); }
