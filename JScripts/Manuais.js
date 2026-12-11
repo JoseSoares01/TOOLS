@@ -30,7 +30,7 @@
                         children: [
                             { id: "mb1", label: "Endereço: https://webmail.trivalor.pt", copy: "https://webmail.trivalor.pt", link: "https://webmail.trivalor.pt" },
                             { id: "mb2", label: "Utilizador: factfornpzero@trivalor.pt", copy: "factfornpzero@trivalor.pt" },
-                            { id: "mb3", label: "Palavra-passe: Triv@PapelZer0", copy: "Triv@PapelZer0" },
+                            { id: "mb3", label: "Palavra-passe: pedir ao responsável" },
                         ],
                     },
                     {
