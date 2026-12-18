@@ -119,12 +119,6 @@ class SidebarMenu {
                 icon: "/pages/icons/pdf.svg"
             },
             {
-                key: "ServinformSite",
-                label: "Calculadora IVA",
-                href: "/pages/ServinformSite.html",
-                icon: "/pages/icons/calculadora.svg"
-            },
-            {
                 key: "winzinkemails",
                 label: "Distribuição de Custos",
                 href: "/pages/winzinkemails.html",

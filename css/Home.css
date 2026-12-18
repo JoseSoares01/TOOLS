@@ -595,6 +595,7 @@ body.home-app .top-blur-overlay { display: none !important; }
 }
 
 .home-card--wide { grid-column: span 2; }
+.home-card--full { grid-column: 1 / -1; }
 
 /* Brilho na cor da ferramenta que segue o cursor */
 .app-card__spot {
