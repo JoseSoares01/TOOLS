@@ -1,5 +1,12 @@
 window.APP_CHANGELOG = [
     {
+        id: "2026-12-18-pdfs-e-imagens",
+        date: "2026-12-18",
+        type: "Ferramenta · Atualização",
+        title: "PDFs e Imagens numa só ferramenta",
+        summary: "O Conversor de Imagens passou para dentro do Editar PDFs (agora «PDFs e Imagens»): junte PDFs e imagens no mesmo documento, converta fotografias em PDF e continue a separar PDFs."
+    },
+    {
         id: "2026-11-09-dock-liquid-glass",
         date: "2026-11-09",
         type: "Atualização · UI",

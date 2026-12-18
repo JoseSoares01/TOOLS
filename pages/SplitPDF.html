@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PDF Tools | Mesclar e Separar PDFs</title>
+    <title>PDFs e Imagens | Juntar, separar e converter</title>
     <link rel="icon" type="image/svg+xml" href="/pages/icons/pdf.svg">
     <link rel="stylesheet" href="/css/glass.css" />
     <link rel="stylesheet" href="/css/SplitPDF.css" />
@@ -31,10 +31,10 @@
             <header class="pdf-topbar" aria-label="Barra superior">
                 <div class="pdf-topbar__brand">
                     <span class="pdf-topbar__badge">PDF Tools</span>
-                    <span class="pdf-topbar__meta">Mesclar · Separar · Reordenar</span>
+                    <span class="pdf-topbar__meta">Juntar · Separar · Imagens → PDF</span>
                 </div>
                 <div class="pdf-topbar__actions">
-                    <span class="pdf-chip">Upload múltiplo</span>
+                    <span class="pdf-chip">PDF + imagens</span>
                     <span class="pdf-chip pdf-chip--accent">Pré-visualização</span>
                 </div>
             </header>
@@ -43,10 +43,10 @@
             <section class="pdf-hero" aria-label="Introdução">
                 <div class="pdf-hero__copy">
                     <p class="eyebrow">Ferramenta de documentos</p>
-                    <h1 class="brand-title">Mesclar e Separar <span class="brand-title__accent">PDFs</span></h1>
+                    <h1 class="brand-title"><span class="word-pdf">PDFs</span> e <span class="word-img">Imagens</span></h1>
                     <p class="hero-subtitle">
-                        Faça upload dos ficheiros, selecione os PDFs desejados e escolha a ação —
-                        mesclar vários documentos ou separar um PDF em páginas individuais.
+                        Junte PDFs e imagens num só documento, separe um PDF em páginas
+                        ou transforme fotografias e digitalizações em PDF — tudo no seu computador.
                     </p>
                 </div>
                 <div class="pdf-hero__aside" aria-hidden="true">
@@ -67,12 +67,12 @@
                     <span class="card-bubble card-bubble--blue" aria-hidden="true">1</span>
                     <div>
                         <h2>Carregar ficheiros</h2>
-                        <p>Arraste PDFs para a zona abaixo ou selecione no dispositivo.</p>
+                        <p>Arraste PDFs e imagens (JPG, PNG, WEBP) para a zona abaixo ou selecione no dispositivo.</p>
                     </div>
                 </div>
 
                 <div class="drop-area" id="dropArea">
-                    <input type="file" id="fileInput" class="file-input" accept=".pdf,application/pdf" multiple />
+                    <input type="file" id="fileInput" class="file-input" accept=".pdf,application/pdf,image/*" multiple />
 
                     <div class="drop-icon" aria-hidden="true">
                         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -82,7 +82,7 @@
                         </svg>
                     </div>
 
-                    <h3>Arraste os seus PDFs para aqui</h3>
+                    <h3>Arraste PDFs ou imagens para aqui</h3>
                     <p>ou escolha manualmente os ficheiros no seu dispositivo</p>
 
                     <button type="button" class="select-files-btn" id="selectFilesBtn">
@@ -92,7 +92,7 @@
                     <div class="helper-row">
                         <span class="helper-pill">Clique para selecionar</span>
                         <span class="helper-pill">Arraste para reordenar</span>
-                        <span class="helper-pill">Clique no card para marcar</span>
+                        <span class="helper-pill">PDF + JPG/PNG no mesmo documento</span>
                     </div>
                 </div>
             </section>
@@ -111,12 +111,16 @@
                     <div class="action-buttons">
                         <button class="action-btn primary" id="mergeBtn" disabled type="button">
                             <span class="action-btn__icon" aria-hidden="true">⧉</span>
-                            Mesclar PDFs
+                            <span class="action-btn__label">Juntar num PDF</span>
                         </button>
 
                         <button class="action-btn" id="splitBtn" disabled type="button">
-                            <span class="action-btn__icon" aria-hidden="true">⧉</span>
-                            Separar PDF
+                            <span class="action-btn__icon" aria-hidden="true">✂</span>
+                            <span class="action-btn__label">Separar PDF</span>
+                        </button>
+
+                        <button class="action-btn ghost" id="selectAllBtn" disabled type="button">
+                            Selecionar todos
                         </button>
 
                         <button class="action-btn ghost" id="clearBtn" disabled type="button">
@@ -126,12 +130,16 @@
 
                     <div class="toolbar-tips">
                         <div class="tip-item">
-                            <strong>Mesclar</strong>
-                            <span>Selecione 2 ou mais PDFs</span>
+                            <strong>Juntar</strong>
+                            <span>2 ou mais ficheiros (PDFs e/ou imagens)</span>
+                        </div>
+                        <div class="tip-item">
+                            <strong>Imagens → PDF</strong>
+                            <span>1 ou mais imagens</span>
                         </div>
                         <div class="tip-item">
                             <strong>Separar</strong>
-                            <span>Selecione exatamente 1 PDF</span>
+                            <span>Exatamente 1 PDF</span>
                         </div>
                     </div>
                 </section>
@@ -141,7 +149,7 @@
                         <span class="card-bubble card-bubble--green" aria-hidden="true">3</span>
                         <div>
                             <h2>Ficheiros carregados</h2>
-                            <p>Selecione 2 ou mais PDFs para mesclar, ou apenas 1 para separar.</p>
+                            <p>Os ficheiros novos já vêm marcados. Clique num cartão para o marcar/desmarcar e arraste para mudar a ordem.</p>
                         </div>
                     </div>
 
@@ -149,8 +157,8 @@
 
                     <div class="empty-state" id="emptyState">
                         <div class="empty-icon">PDF</div>
-                        <h4>Nenhum PDF adicionado</h4>
-                        <p>Os ficheiros aparecerão aqui com pré-visualização da primeira página.</p>
+                        <h4>Nenhum ficheiro adicionado</h4>
+                        <p>PDFs e imagens aparecem aqui com pré-visualização.</p>
                     </div>
                 </section>
             </div>

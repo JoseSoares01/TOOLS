@@ -1,5 +1,5 @@
 /* =========================================================
-   PDF Tools - Mesclar e Separar PDFs
+   PDF Tools - Juntar, Separar e converter Imagens em PDF
    ---------------------------------------------------------
    Funcionalidades:
    - Upload por clique
@@ -9,6 +9,8 @@
    - Reordenação por drag
    - Mesclagem de PDFs
    - Separação de um PDF em páginas individuais
+   - Imagens (JPG, PNG, WEBP...) convertidas em páginas PDF,
+     sozinhas ou misturadas com PDFs (antigo "Conversor de Imagens")
    - Toasts de feedback
 ========================================================= */
 
@@ -44,6 +46,7 @@ const emptyState = document.getElementById("emptyState");
 const mergeBtn = document.getElementById("mergeBtn");
 const splitBtn = document.getElementById("splitBtn");
 const clearBtn = document.getElementById("clearBtn");
+const selectAllBtn = document.getElementById("selectAllBtn");
 const selectionInfo = document.getElementById("selectionInfo");
 
 const toastContainer = document.getElementById("toastContainer");
@@ -202,6 +205,81 @@ async function appendRenderedPages(targetPdf, pdfJsDoc) {
     return pageCount;
 }
 
+/* =========================
+   IMAGENS
+========================= */
+const IMAGE_EXT = /\.(jpe?g|png|webp|gif|bmp|avif)$/i;
+
+function isImageFile(file) {
+    return (file.type && file.type.startsWith("image/") && file.type !== "image/svg+xml") || IMAGE_EXT.test(file.name);
+}
+
+function isPdfFile(file) {
+    return file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+}
+
+/* Tamanho máximo da página para imagens: A4 (pontos), mantendo a proporção */
+const A4_LONG = 842;
+const A4_SHORT = 595;
+
+function fitToA4(width, height) {
+    const portrait = height >= width;
+    const maxW = portrait ? A4_SHORT : A4_LONG;
+    const maxH = portrait ? A4_LONG : A4_SHORT;
+    const scale = Math.min(maxW / width, maxH / height, 1);
+    return { width: Math.round(width * scale), height: Math.round(height * scale) };
+}
+
+/**
+ * Lê qualquer imagem que o navegador saiba mostrar e devolve-a em JPEG
+ * (para formatos que o PDF não aceita diretamente, como WEBP).
+ */
+async function imageFileToJpegBytes(file) {
+    const url = URL.createObjectURL(file);
+    try {
+        const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error("Imagem ilegível: " + file.name));
+            el.src = url;
+        });
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d", { alpha: false });
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const bytes = await canvasToJpegBytes(canvas, 0.92);
+        canvas.width = 0;
+        canvas.height = 0;
+        return bytes;
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+/**
+ * Acrescenta uma imagem como página ao PDF destino.
+ */
+async function appendImagePage(targetPdf, record) {
+    const bytes = await readFileAsUint8Array(record.file);
+    const type = (record.file.type || "").toLowerCase();
+    let image;
+    try {
+        if (type === "image/png" || /\.png$/i.test(record.name)) image = await targetPdf.embedPng(bytes);
+        else if (type === "image/jpeg" || /\.jpe?g$/i.test(record.name)) image = await targetPdf.embedJpg(bytes);
+    } catch (_) {
+        image = null; // ficheiro com extensão enganadora: converte abaixo
+    }
+    if (!image) image = await targetPdf.embedJpg(await imageFileToJpegBytes(record.file));
+
+    const size = fitToA4(image.width, image.height);
+    const page = targetPdf.addPage([size.width, size.height]);
+    page.drawImage(image, { x: 0, y: 0, width: size.width, height: size.height });
+    return 1;
+}
+
 /**
  * Devolve todos os cards selecionados.
  */
@@ -230,20 +308,35 @@ function updateUIState() {
     const totalFiles = pdfFiles.length;
     const selectedItems = getSelectedFileItems();
     const selectedCount = selectedItems.length;
+    const selectedRecords = selectedItems.map(item => findPdfById(item.dataset.id)).filter(Boolean);
+    const selectedImages = selectedRecords.filter(r => r.kind === "image").length;
+    const selectedPdfs = selectedRecords.length - selectedImages;
 
     emptyState.classList.toggle("hidden", totalFiles > 0);
 
     if (totalFiles === 0) {
         selectionInfo.textContent = "Nenhum ficheiro carregado.";
     } else if (selectedCount === 0) {
-        selectionInfo.textContent = `${totalFiles} ficheiro(s) carregado(s). Selecione os PDFs que pretende usar.`;
+        selectionInfo.textContent = `${totalFiles} ficheiro(s) carregado(s). Selecione os que pretende usar.`;
     } else {
-        selectionInfo.textContent = `${selectedCount} ficheiro(s) selecionado(s) de ${totalFiles}.`;
+        const parts = [];
+        if (selectedPdfs) parts.push(`${selectedPdfs} PDF`);
+        if (selectedImages) parts.push(`${selectedImages} imagem(ns)`);
+        selectionInfo.textContent = `${parts.join(" + ")} selecionado(s) de ${totalFiles}.`;
     }
 
-    mergeBtn.disabled = selectedCount < 2;
-    splitBtn.disabled = selectedCount !== 1;
+    /* Juntar: 2+ ficheiros, ou 1+ imagens (uma imagem sozinha também vira PDF) */
+    mergeBtn.disabled = !(selectedCount >= 2 || selectedImages >= 1);
+    const mergeLabel = mergeBtn.querySelector(".action-btn__label");
+    if (mergeLabel) {
+        mergeLabel.textContent = selectedImages > 0 && selectedPdfs === 0 ? "Criar PDF das imagens" : "Juntar num PDF";
+    }
+    splitBtn.disabled = !(selectedCount === 1 && selectedPdfs === 1);
     clearBtn.disabled = totalFiles === 0;
+    if (selectAllBtn) {
+        selectAllBtn.disabled = totalFiles === 0;
+        selectAllBtn.textContent = totalFiles > 0 && selectedCount === totalFiles ? "Desmarcar todos" : "Selecionar todos";
+    }
 }
 
 /* =========================
@@ -292,12 +385,11 @@ async function handleFiles(files) {
     const fileArray = Array.from(files);
 
     for (const file of fileArray) {
-        const isPdf =
-            file.type === "application/pdf" ||
-            file.name.toLowerCase().endsWith(".pdf");
+        const isPdf = isPdfFile(file);
+        const isImage = !isPdf && isImageFile(file);
 
-        if (!isPdf) {
-            showToast(`${file.name} não é um PDF válido.`, "error");
+        if (!isPdf && !isImage) {
+            showToast(`${file.name} não é um PDF nem uma imagem.`, "error");
             continue;
         }
 
@@ -323,35 +415,45 @@ async function handleFiles(files) {
 async function addPdfFile(file) {
     const id = generateId();
 
+    const kind = isPdfFile(file) ? "pdf" : "image";
     const pdfRecord = {
         id,
         file,
         name: file.name,
-        pages: null
+        kind,
+        pages: kind === "image" ? 1 : null
     };
 
     pdfFiles.push(pdfRecord);
 
     const fileItem = document.createElement("article");
-    fileItem.className = "file-item";
+    fileItem.className = "file-item selected" + (kind === "image" ? " file-item--image" : "");
     fileItem.dataset.id = id;
     fileItem.draggable = true;
 
     fileItem.innerHTML = `
         <button class="remove-btn" type="button" title="Remover arquivo">&times;</button>
+        <span class="file-kind">${kind === "image" ? "IMG" : "PDF"}</span>
         <div class="page-preview">
             <div class="loading"></div>
         </div>
         <div class="file-meta">
-            <p class="file-name">${file.name}</p>
+            <p class="file-name"></p>
             <span class="file-pages">A processar...</span>
         </div>
     `;
+    fileItem.querySelector(".file-name").textContent = file.name;
 
     filesList.appendChild(fileItem);
 
     /* Eventos do card */
     bindFileItemEvents(fileItem);
+
+    if (kind === "image") {
+        generateImagePreview(file, fileItem);
+        updateUIState();
+        return;
+    }
 
     try {
         const pageCount = await generatePDFPreview(file, fileItem);
@@ -380,6 +482,28 @@ async function addPdfFile(file) {
     }
 
     updateUIState();
+}
+
+/**
+ * Miniatura de uma imagem.
+ */
+function generateImagePreview(file, fileItem) {
+    const previewDiv = fileItem.querySelector(".page-preview");
+    const pagesLabel = fileItem.querySelector(".file-pages");
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.alt = "";
+    img.onload = () => {
+        previewDiv.innerHTML = "";
+        previewDiv.appendChild(img);
+        if (pagesLabel) pagesLabel.textContent = `Imagem · ${img.naturalWidth}×${img.naturalHeight}`;
+    };
+    img.onerror = () => {
+        URL.revokeObjectURL(url);
+        previewDiv.innerHTML = `<div style="padding:20px;color:#9fb3c8;text-align:center;">Imagem ilegível</div>`;
+        if (pagesLabel) pagesLabel.textContent = "Formato não suportado";
+    };
+    img.src = url;
 }
 
 /**
@@ -521,14 +645,16 @@ function dragEndReorder(event) {
 async function mergeSelectedPDFs() {
     const selectedItems = getSelectedFileItems();
 
-    if (selectedItems.length < 2) {
-        showToast("Selecione pelo menos 2 PDFs para mesclar.", "error");
+    const hasImage = selectedItems.some(item => (findPdfById(item.dataset.id) || {}).kind === "image");
+    if (selectedItems.length < 2 && !hasImage) {
+        showToast("Selecione pelo menos 2 ficheiros (ou 1 imagem) para juntar.", "error");
         return;
     }
 
-    const previousLabel = mergeBtn.textContent;
+    const labelEl = mergeBtn.querySelector(".action-btn__label") || mergeBtn;
+    const previousLabel = labelEl.textContent;
     mergeBtn.disabled = true;
-    mergeBtn.textContent = "A mesclar…";
+    labelEl.textContent = "A criar PDF…";
 
     try {
         assertPdfLib();
@@ -539,6 +665,11 @@ async function mergeSelectedPDFs() {
         for (const item of selectedItems) {
             const pdfRecord = findPdfById(item.dataset.id);
             if (!pdfRecord) continue;
+
+            if (pdfRecord.kind === "image") {
+                pagesMerged += await appendImagePage(mergedPdf, pdfRecord);
+                continue;
+            }
 
             const bytes = await getPdfBytes(pdfRecord);
             const pdfJsDoc = await openPdfJsDocument(bytes);
@@ -559,19 +690,19 @@ async function mergeSelectedPDFs() {
 
         const firstSelectedRecord = findPdfById(selectedItems[0].dataset.id);
         const firstBaseName = firstSelectedRecord
-            ? firstSelectedRecord.name.replace(/\.pdf$/i, "").trim()
+            ? firstSelectedRecord.name.replace(/\.[a-z0-9]+$/i, "").trim()
             : "documento_mesclado";
         const mergedFileName = `${firstBaseName || "documento_mesclado"}.pdf`;
 
         downloadBlob(mergedBytes, mergedFileName, "application/pdf");
 
-        showToast("PDFs mesclados com sucesso.", "success");
+        showToast(`PDF criado com ${pagesMerged} página(s).`, "success");
     } catch (error) {
         console.error("Erro ao mesclar PDFs:", error);
         const detail = error && error.message ? ` (${error.message})` : "";
-        showToast(`Erro ao mesclar os PDFs.${detail}`, "error");
+        showToast(`Erro ao criar o PDF.${detail}`, "error");
     } finally {
-        mergeBtn.textContent = previousLabel;
+        labelEl.textContent = previousLabel;
         updateUIState();
     }
 }
@@ -590,6 +721,10 @@ async function splitSelectedPDF() {
         showToast("Selecione apenas 1 PDF para separar.", "error");
         return;
     }
+    if ((findPdfById(selectedItems[0].dataset.id) || {}).kind === "image") {
+        showToast("Uma imagem não se separa — escolha um PDF.", "error");
+        return;
+    }
 
     const pdfRecord = findPdfById(selectedItems[0].dataset.id);
     if (!pdfRecord) {
@@ -597,9 +732,10 @@ async function splitSelectedPDF() {
         return;
     }
 
-    const previousLabel = splitBtn.textContent;
+    const splitLabel = splitBtn.querySelector(".action-btn__label") || splitBtn;
+    const previousLabel = splitLabel.textContent;
     splitBtn.disabled = true;
-    splitBtn.textContent = "A separar…";
+    splitLabel.textContent = "A separar…";
 
     try {
         assertPdfLib();
@@ -611,7 +747,7 @@ async function splitSelectedPDF() {
 
         try {
             for (let n = 1; n <= pageCount; n++) {
-                splitBtn.textContent = `A separar… ${n}/${pageCount}`;
+                splitLabel.textContent = `A separar… ${n}/${pageCount}`;
 
                 const { jpegBytes, widthPt, heightPt } = await renderPdfPageToJpeg(pdfJsDoc, n);
                 const pdfBytes = await createPdfFromJpegPage(jpegBytes, widthPt, heightPt);
@@ -634,7 +770,7 @@ async function splitSelectedPDF() {
         const detail = error && error.message ? ` (${error.message})` : "";
         showToast(`Erro ao separar o PDF.${detail}`, "error");
     } finally {
-        splitBtn.textContent = previousLabel;
+        splitLabel.textContent = previousLabel;
         updateUIState();
     }
 }
@@ -717,6 +853,20 @@ fileInput.addEventListener("change", function () {
 mergeBtn.addEventListener("click", mergeSelectedPDFs);
 splitBtn.addEventListener("click", splitSelectedPDF);
 clearBtn.addEventListener("click", clearAllFiles);
+
+if (selectAllBtn) {
+    selectAllBtn.addEventListener("click", () => {
+        const items = Array.from(document.querySelectorAll(".file-item"));
+        const allSelected = items.length > 0 && items.every(el => el.classList.contains("selected"));
+        items.forEach(el => el.classList.toggle("selected", !allSelected));
+        updateUIState();
+    });
+}
+
+/* Vindo do antigo "Conversor de Imagens" */
+if (new URLSearchParams(location.search).get("modo") === "imagens") {
+    setTimeout(() => showToast("O Conversor de Imagens agora está aqui: arraste imagens (e PDFs, se quiser).", "info"), 400);
+}
 
 /* Estado inicial */
 updateUIState();

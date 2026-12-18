@@ -704,3 +704,43 @@ body.pdf-page {
     .file-item,
     .toast { animation: none; }
 }
+
+/* ---------- Imagens no mesmo ecrã (antigo Conversor de Imagens) ---------- */
+.page-preview img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: repeating-conic-gradient(rgba(0, 0, 0, 0.04) 0% 25%, transparent 0% 50%) 50% / 16px 16px;
+}
+
+/* Etiqueta PDF / IMG no canto do cartão */
+.file-kind {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font: 700 10px/1 var(--g-font);
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: var(--g-accent);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+}
+.file-item--image .file-kind { background: #0071e3; }
+
+/* O botão remover fica por cima da etiqueta */
+.file-item .remove-btn { z-index: 4; }
+
+/* Título: PDFs a vermelho, Imagens a azul */
+.brand-title .word-pdf { color: #e0312b; }
+.brand-title .word-img { color: #0071e3; }
+
+/* Botão "Selecionar todos" mais discreto */
+#selectAllBtn { font-weight: 600; }
+
+@media (max-width: 760px) {
+    .page-preview img { height: 150px; }
+}
