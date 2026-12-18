@@ -1,5 +1,12 @@
 window.APP_CHANGELOG = [
     {
+        id: "2026-12-18-calculadora-no-qr",
+        date: "2026-12-18",
+        type: "Ferramenta · Atualização",
+        title: "Calculadora IVA dentro do Gerador QR",
+        summary: "A Calculadora IVA passou para o fundo do Gerador QR Trivalor, com várias linhas, taxas das ilhas e o botão «Passar bases para o QR» que preenche as bases automaticamente."
+    },
+    {
         id: "2026-12-18-pdfs-e-imagens",
         date: "2026-12-18",
         type: "Ferramenta · Atualização",

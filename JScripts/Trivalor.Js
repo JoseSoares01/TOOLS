@@ -1181,22 +1181,4 @@ function verificarPaisUE() {
     }
 }
 
-// ===== FUNÇÕES DA CALCULADORA DE IVA =====
-
-function calcularIVA() {
-    const valorComIVA = parseDecimalInput(document.getElementById('valor').value);
-    const taxaIVA = parseDecimalInput(document.getElementById('iva').value);
-
-    if (!valorComIVA || valorComIVA <= 0 || taxaIVA < 0) {
-        alert("Por favor, insira valores válidos.");
-        return;
-    }
-
-    const valorSemIVA = valorComIVA / (1 + taxaIVA / 100);
-    const valorIVA = valorComIVA - valorSemIVA;
-
-    document.getElementById('semIVA').textContent = valorSemIVA.toFixed(2);
-    document.getElementById('valorIVA').textContent = valorIVA.toFixed(2);
-    document.getElementById('comIVA').textContent = valorComIVA.toFixed(2);
-    document.getElementById('resultado').style.display = 'block';
-}
+// A Calculadora de IVA está em JScripts/trivalor-calculadora.js

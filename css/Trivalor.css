@@ -1260,49 +1260,6 @@ select.espaco-fiscal-select:focus,
 .foreign-vendor-xml__status:empty { display: none; }
 .foreign-vendor-xml__status.foreign-vendor-xml__status--error { color: var(--tv-bad); }
 
-/* ---------- Calculadora de IVA (secção do fundo) ---------- */
-.calc-form {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: end;
-    gap: 14px;
-}
-
-.calc-button-wrap { display: flex; align-items: flex-end; }
-.calc-button-wrap .btn { width: 100%; height: var(--input-h); }
-
-.resultado {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-/* O JS mostra o resultado com style="display:block": manter em grelha */
-.resultado[style*="block"] { display: grid !important; }
-
-.result-card {
-    padding: 14px 16px;
-    border-radius: var(--g-radius-md);
-    background: rgba(255, 255, 255, 0.7);
-    border: 1px solid var(--g-hairline);
-}
-
-.result-label {
-    display: block;
-    margin-bottom: 4px;
-    font-size: 12px;
-    color: var(--g-ink-4);
-}
-
-.result-card strong {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-    color: var(--tv-ok);
-}
-
 /* ---------- Legado (escondido) ---------- */
 .pais-check-container { display: none !important; }
 .minimize-btn { display: none; }
@@ -1361,9 +1318,6 @@ select.espaco-fiscal-select:focus,
     .tv-hero { grid-template-columns: 1fr; }
     .tv-hero__aside { display: none; }
 
-    .calc-form,
-    .resultado,
-    .resultado[style*="block"] { grid-template-columns: 1fr; }
 }
 
 /* ---------- Telemóvel ---------- */
@@ -1538,7 +1492,6 @@ html.tv-dark .tv-icon-btn,
 html.tv-dark .tv-avatar,
 html.tv-dark .tipologia-select-wrap,
 html.tv-dark .qr-summary-list,
-html.tv-dark .result-card,
 html.tv-dark .trivalor-page input[type="text"],
 html.tv-dark .trivalor-page input[type="number"],
 html.tv-dark select.espaco-fiscal-select { background-color: rgba(255, 255, 255, 0.06); }
@@ -1666,3 +1619,84 @@ html.tv-dark .nif-picker__toggle:hover { background: rgba(255, 255, 255, 0.08); 
 @media (prefers-reduced-motion: reduce) {
     .nif-picker__list, .nif-picker.just-picked input { animation: none; }
 }
+
+/* =========================================================
+   Calculadora de IVA com várias linhas (antiga ferramenta à parte)
+   ========================================================= */
+.tvc-table-wrap { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+.tvc-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-variant-numeric: tabular-nums; }
+.tvc-table th {
+    padding: 0 10px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--g-ink-3);
+    white-space: nowrap;
+}
+.tvc-table td { padding: 0 6px; vertical-align: middle; }
+.tvc-table td:first-child { padding-left: 0; }
+.tvc-table select.tvc-taxa,
+.trivalor-page .tvc-table input.tvc-com {
+    width: 100%;
+    min-width: 130px;
+    height: 44px;
+    padding: 0 12px;
+    font: 600 14px var(--g-font);
+    color: var(--g-ink);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--g-hairline);
+    border-radius: var(--g-radius-md);
+    outline: none;
+}
+.tvc-table select.tvc-taxa { cursor: pointer; }
+.tvc-table select.tvc-taxa:focus,
+.trivalor-page .tvc-table input.tvc-com:focus { border-color: var(--g-accent); box-shadow: 0 0 0 4px var(--g-accent-ring); }
+.tvc-sem, .tvc-iva { font-size: 15px; font-weight: 600; color: var(--g-ink-4); white-space: nowrap; }
+.tvc-table td.is-calculado { color: var(--g-good); }
+.tvc-col-act { width: 40px; text-align: right; }
+.tvc-remove {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--g-ink-3);
+    background: rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.tvc-remove:hover { color: #fff; background: var(--g-bad); }
+.tvc-remove:active { transform: scale(0.9); }
+
+/* Linha de totais escura, igual à antiga Calculadora IVA */
+.tvc-total th {
+    padding: 14px 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f5f5f7;
+    background: #1d1d1f;
+    white-space: nowrap;
+}
+.tvc-total th:first-child { border-radius: 14px 0 0 14px; padding-left: 16px; }
+.tvc-total th:last-child { border-radius: 0 14px 14px 0; }
+.tvc-total th.is-calculado { color: #30d158; }
+
+.tvc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tvc-actions #tvcToQr { margin-left: auto; }
+.tvc-actions #tvcToQr:disabled { opacity: 0.45; cursor: not-allowed; }
+.tvc-note { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: var(--g-accent); }
+
+/* Campos do QR acabados de preencher pela calculadora */
+.tvc-flash { animation: tvcFlash 1.4s ease-out; }
+@keyframes tvcFlash { 0%, 30% { box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.45); border-color: #30d158; } 100% { box-shadow: none; } }
+
+html.tv-dark .tvc-table select.tvc-taxa,
+html.tv-dark .trivalor-page .tvc-table input.tvc-com { background-color: rgba(255, 255, 255, 0.06); }
+html.tv-dark .tvc-remove { background: rgba(255, 255, 255, 0.08); }
+html.tv-dark .tvc-total th { background: #000; }
+
+@media (max-width: 700px) {
+    .tvc-actions #tvcToQr { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .tvc-flash { animation: none; } }

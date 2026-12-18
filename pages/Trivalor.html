@@ -464,48 +464,46 @@
                 </article>
             </section>
 
-            <!-- Calculadora IVA (funcionalidade intacta) -->
-            <section class="calculator-container">
+            <!-- Calculadora de IVA com várias linhas (antiga ferramenta "Calculadora IVA") -->
+            <section class="calculator-container" id="calculadora">
                 <div class="section-heading">
                     <span class="card-bubble card-bubble--blue" aria-hidden="true">∑</span>
                     <div>
                         <h2>Calculadora de IVA</h2>
-                        <p>Calcule rapidamente o valor sem IVA, IVA e total.</p>
+                        <p>Introduza os valores com IVA e a taxa de cada linha. Pode passar as bases calculadas diretamente para o QR.</p>
                     </div>
                 </div>
 
-                <div class="calc-form">
-                    <div class="field-group">
-                        <label for="valor">Valor com IVA (€)</label>
-                        <input type="text" inputmode="decimal" id="valor" placeholder="Ex: 2033.10 ou 2033,10">
-                    </div>
-
-                    <div class="field-group">
-                        <label for="iva">Taxa de IVA (%)</label>
-                        <input type="text" inputmode="decimal" id="iva" value="23">
-                    </div>
-
-                    <div class="calc-button-wrap">
-                        <button type="button" class="btn btn-secondary" onclick="calcularIVA()">
-                            Calcular
-                        </button>
-                    </div>
-
-                    <div class="resultado" id="resultado" style="display: none;">
-                        <div class="result-card">
-                            <span class="result-label">Valor sem IVA</span>
-                            <strong id="semIVA">0.00</strong>
-                        </div>
-                        <div class="result-card">
-                            <span class="result-label">Valor do IVA</span>
-                            <strong id="valorIVA">0.00</strong>
-                        </div>
-                        <div class="result-card">
-                            <span class="result-label">Valor com IVA</span>
-                            <strong id="comIVA">0.00</strong>
-                        </div>
-                    </div>
+                <div class="tvc-table-wrap">
+                    <table class="tvc-table" id="tvcTable">
+                        <thead>
+                            <tr>
+                                <th>Taxa de IVA</th>
+                                <th>Valor com IVA (€)</th>
+                                <th>Valor sem IVA (€)</th>
+                                <th>IVA (€)</th>
+                                <th class="tvc-col-act"><span class="sr-only">Remover</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tvcBody"></tbody>
+                        <tfoot>
+                            <tr class="tvc-total">
+                                <th>Total</th>
+                                <th id="tvcTotalCom">0,00 €</th>
+                                <th id="tvcTotalSem">0,00 €</th>
+                                <th id="tvcTotalIva">0,00 €</th>
+                                <th class="tvc-col-act"></th>
+                            </tr>
+                        </tfoot>
+                    </table>
                 </div>
+
+                <div class="tvc-actions">
+                    <button type="button" class="btn btn-ghost" id="tvcAdd">+ Adicionar linha</button>
+                    <button type="button" class="btn btn-ghost" id="tvcClear">Limpar</button>
+                    <button type="button" class="btn btn-secondary" id="tvcToQr" disabled>Passar bases para o QR ↑</button>
+                </div>
+                <p class="tvc-note" id="tvcNote" role="status" aria-live="polite"></p>
             </section>
         </section>
     </main>
@@ -518,6 +516,7 @@
     <script src="/JScripts/changelog-data.js"></script>
     <script src="/JScripts/trivalor-topbar.js"></script>
     <script src="/JScripts/trivalor-empresas.js"></script>
+    <script src="/JScripts/trivalor-calculadora.js"></script>
     <script src="/JScripts/Trivalor.Js?v=20260929c"></script>
     <script src="/JScripts/TrivalorForeignVendorXml.js?v=20260929d"></script>
 </body>
