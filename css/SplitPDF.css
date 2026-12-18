@@ -735,8 +735,8 @@ body.pdf-page {
 .file-item .remove-btn { z-index: 4; }
 
 /* Título: PDFs a vermelho, Imagens a azul */
-.brand-title .word-pdf { color: #e0312b; }
-.brand-title .word-img { color: #0071e3; }
+.word-pdf { color: #e0312b; }
+.word-img { color: #0071e3; }
 
 /* Botão "Selecionar todos" mais discreto */
 #selectAllBtn { font-weight: 600; }
