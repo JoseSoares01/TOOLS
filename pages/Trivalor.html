@@ -171,7 +171,14 @@
 
                         <div class="field-group">
                             <label for="nif_empresa">NIF da empresa</label>
-                            <input type="text" id="nif_empresa" placeholder="Ex: 502145820" autocomplete="off" spellcheck="false">
+                            <div class="nif-picker" id="nifEmpresaPicker">
+                                <input type="text" id="nif_empresa" placeholder="Escolha ou escreva o NIF" autocomplete="off" spellcheck="false"
+                                       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nifEmpresaList">
+                                <button type="button" class="nif-picker__toggle" id="nifEmpresaToggle" tabindex="-1" aria-label="Mostrar empresas">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                                </button>
+                                <div class="nif-picker__list" id="nifEmpresaList" role="listbox" aria-label="Empresas" hidden></div>
+                            </div>
                         </div>
 
                         <div class="field-group">
@@ -510,6 +517,7 @@
     <script src="/JScripts/SidebarMenu.js"></script>
     <script src="/JScripts/changelog-data.js"></script>
     <script src="/JScripts/trivalor-topbar.js"></script>
+    <script src="/JScripts/trivalor-empresas.js"></script>
     <script src="/JScripts/Trivalor.Js?v=20260929c"></script>
     <script src="/JScripts/TrivalorForeignVendorXml.js?v=20260929d"></script>
 </body>
