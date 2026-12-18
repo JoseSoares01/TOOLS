@@ -114,15 +114,9 @@ class SidebarMenu {
             },
             {
                 key: "SplitPDF",
-                label: "Editor de PDFs",
+                label: "PDFs e Imagens",
                 href: "/pages/SplitPDF.html",
                 icon: "/pages/icons/pdf.svg"
-            },
-            {
-                key: "Convert",
-                label: "Conversor de Imagens",
-                href: "/pages/Convert.html",
-                icon: "/pages/icons/convert.svg"
             },
             {
                 key: "ServinformSite",
